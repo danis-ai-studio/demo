@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:,">
+<title>Демо сайта автосервиса · 3D</title>
+<style>
+@font-face{font-family:M;src:url(fonts/manrope-cyrillic-4.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;src:url(fonts/manrope-latin-5.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}
+:root{--bg:#0b0e13;--card:#141922;--line:#252d3a;--text:#eef2f7;--mute:#9aa6b8;--acc:#ff7a1a;--acc2:#35d6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.55 M,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1{font-size:clamp(34px,5.4vw,68px);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;border:1px solid var(--line);font:700 16px M,sans-serif;color:var(--text);background:transparent;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#14100c;box-shadow:0 10px 34px rgba(255,122,26,.35)}
+
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,48px) 12px;background:linear-gradient(var(--bg) 55%,rgba(11,14,19,0))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#14100c;font-style:normal}
+nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--text)}
+header .btn{min-height:42px;padding:0 18px;font-size:14px}
+
+/* машинка на дороге = сколько прокручено */
+.road{position:fixed;left:0;right:0;top:66px;height:22px;z-index:29;pointer-events:none}
+.road:before{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 18px,transparent 18px 30px)}
+.road b{position:absolute;left:0;bottom:3px;height:2px;width:0;background:var(--acc)}
+.road svg{position:absolute;bottom:3px;left:0;width:46px;height:20px;will-change:transform}
+
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 50% at 66% 62%,#1b2433 0,rgba(11,14,19,0) 70%)}
+.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 60% 60%,#000,transparent)}
+.steps{position:relative;margin-top:-100vh;margin-top:-100svh;z-index:5;pointer-events:none}
+.step{height:110vh;height:110svh;display:flex;align-items:center;padding:0 clamp(16px,5vw,72px)}
+.box{pointer-events:auto;width:min(420px,100%);background:rgba(20,25,34,.86);border:1px solid var(--line);border-radius:22px;padding:28px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.step:first-child .box{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;width:min(520px,100%)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.box p{margin-top:12px;color:var(--mute)}
+.box ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:15px}
+.box li{display:flex;gap:10px}
+.box li:before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--acc);margin-top:8px;transform:rotate(45deg)}
+.box .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.price{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.price a{color:var(--acc);font-weight:700}
+.hint{margin-top:30px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.hint i{width:20px;height:30px;border:2px solid var(--line);border-radius:12px;position:relative}
+.hint i:after{content:"";position:absolute;left:7px;top:5px;width:2px;height:7px;background:var(--acc);animation:down 1.4s infinite}
+@keyframes down{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+section.s{position:relative;z-index:6;padding:90px clamp(16px,5vw,72px);max-width:1240px;margin:0 auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card em{font-style:normal;font-weight:800;font-size:34px;color:var(--acc);display:block;margin-bottom:10px}
+.card p{color:var(--mute);font-size:15px;margin-top:8px}
+.empty{border-style:dashed;text-align:center;color:var(--mute);min-height:150px;display:grid;place-content:center;gap:6px}
+.empty span{color:#4b586c;font-size:20px;letter-spacing:4px}
+.two{display:grid;gap:22px;grid-template-columns:1fr 1fr;margin-top:34px;align-items:start}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+input,select,textarea{width:100%;font:400 16px M,sans-serif;color:var(--text);background:#0f131a;border:1px solid var(--line);border-radius:12px;padding:14px 15px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.ok{display:none;color:var(--acc2);font-size:15px}
+.contacts{display:grid;gap:12px;align-content:start}
+.line{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.line small{display:block;color:var(--mute);font-size:13px}
+.line b{font-size:18px}
+.soc{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.map{height:210px;border-radius:16px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);background:linear-gradient(30deg,transparent 46%,#1c2431 46% 49%,transparent 49%),linear-gradient(-60deg,transparent 62%,#1c2431 62% 65%,transparent 65%),#10151d}
+footer{border-top:1px solid var(--line);padding:34px 16px 110px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:var(--acc);font-weight:700}
+.wm{position:fixed;right:12px;bottom:12px;z-index:40;font-size:11px;font-weight:800;letter-spacing:.18em;color:rgba(238,242,247,.5);border:1px solid rgba(238,242,247,.2);border-radius:999px;padding:7px 12px;background:rgba(11,14,19,.7)}
+.fab{display:none}
+
+@media (max-width:860px){
+  body{font-size:15.5px}
+  nav,header .btn{display:none}
+  .stage{background:radial-gradient(80% 36% at 50% 28%,#1b2433 0,rgba(11,14,19,0) 75%)}
+  .step{align-items:flex-end;padding:0 14px calc(10vh + 82px);padding:0 14px calc(10svh + 82px)}
+  .box{padding:20px;border-radius:18px}
+  .step:first-child .box{padding:0}
+  .box p{margin-top:8px}
+  .box ul{margin-top:10px;gap:4px;font-size:14px}
+  .price{margin-top:12px;padding-top:10px}
+  .box .row{margin-top:16px}
+  .hint{display:none}
+  .two{grid-template-columns:1fr}
+  section.s{padding:64px 16px;scroll-margin-top:34px}
+  .fab{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:35;transition:opacity .25s}
+  .fab.off{opacity:0;pointer-events:none}
+  .wm{top:20px;bottom:auto;right:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint i:after{animation:none}}
+#gl,#poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poster{object-fit:contain;object-position:70% 55%}
+#poster[hidden],#gl[hidden]{display:none}
+.story{touch-action:pan-y;cursor:grab}
+.box{cursor:auto}
+#load{position:absolute;left:66%;top:52%;transform:translate(-50%,-50%);width:220px;text-align:center;font-size:13px;color:var(--mute);transition:opacity .6s}
+#load span{display:block;height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:10px}
+#load i{display:block;height:100%;width:6%;background:var(--acc);transition:width .3s}
+#load.done{opacity:0}
+.paint{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.paint button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
+.paint button.sel{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+footer .by{display:block;margin-top:14px;font-size:12px;opacity:.75}
+footer .by a{font-weight:400;text-decoration:underline;color:inherit}
+@media (max-width:860px){#load{left:50%;top:30%}#poster{object-position:50% 25%}.paint button{width:38px;height:38px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top"><i>А</i><span>Ваш автосервис</span></a>
+  <nav><a href="#services">Услуги</a><a href="#how">Как работаем</a><a href="#reviews">Отзывы</a><a href="#book">Контакты</a></nav>
+  <a class="btn main" href="#book">Записаться</a>
+</header>
+
+<div class="road" aria-hidden="true">
+  <b id="trail"></b>
+  <svg id="mini" viewBox="0 0 46 20"><path d="M2 14V9l6-2 7-5h13l8 6 8 2v4z" fill="#ff7a1a"/><circle cx="12" cy="15" r="4.2" fill="#0b0e13" stroke="#eef2f7" stroke-width="1.6"/><circle cx="35" cy="15" r="4.2" fill="#0b0e13" stroke="#eef2f7" stroke-width="1.6"/></svg>
+</div>
+
+<main id="top">
+<div class="story" id="story">
+  <div class="stage">
+    <img id="poster" src="img/poster.jpg" alt="Автомобиль" hidden>
+    <canvas id="gl" aria-label="3D-машина, поворачивается при прокрутке"></canvas>
+    <div id="load">Загружаем 3D-модель<span><i></i></span></div>
+  </div>
+  <div class="steps" id="steps">
+    <div class="step"><div class="box">
+      <span class="tag">Автосервис · ваш город</span>
+      <h1>Название вашего автосервиса</h1>
+      <p>Ремонт и обслуживание автомобиля. Объясняем, что сломалось, и согласуем работы до начала.</p>
+      <div class="row"><a class="btn main" href="#book">Записаться</a><a class="btn" href="#services">Что мы делаем</a></div>
+      <div class="hint"><i></i>Крутите вниз — машина повернётся и раскроется</div>
+    </div></div>
+
+    <div class="step" id="services"><div class="box">
+      <span class="tag">Шаг первый</span><h2>Диагностика</h2>
+      <p>Сначала находим причину, а потом меняем детали.</p>
+      <ul><li>Чтение ошибок блоков управления</li><li>Осмотр на подъёмнике</li><li>Список нужных работ</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Диагностика">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Наши услуги</span><h2>Разбираемся в каждой детали</h2>
+      <p>Прокрутите дальше: камера подъедет к узлу, и рядом появится услуга. Машину можно крутить пальцем или мышью.</p>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Колёса</span><h2>Шиномонтаж</h2>
+      <ul><li>Сезонная замена шин</li><li>Балансировка</li><li>Ремонт проколов</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Шиномонтаж">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Безопасность</span><h2>Тормозная система</h2>
+      <ul><li>Замена колодок и дисков</li><li>Замена тормозной жидкости</li><li>Обслуживание суппортов</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Тормозная система">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Свет и ток</span><h2>Электрика</h2>
+      <ul><li>Фары и освещение</li><li>Аккумулятор, стартер, генератор</li><li>Проводка</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Электрика">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Сердце машины</span><h2>Двигатель и ТО</h2>
+      <ul><li>Замена масла и фильтров</li><li>Ремни и цепи</li><li>Ремонт двигателя</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Двигатель и ТО">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Ходовая</span><h2>Подвеска</h2>
+      <ul><li>Амортизаторы и пружины</li><li>Рычаги и сайлентблоки</li><li>Сход-развал</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Подвеска">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Внутри</span><h2>Салон</h2>
+      <ul><li>Химчистка</li><li>Ремонт отделки</li><li>Уход за кожей</li></ul>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Салон">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Внешний вид</span><h2>Кузов и покраска</h2>
+      <p>Выберите цвет:</p>
+      <ul><li>Выправление вмятин</li><li>Покраска и полировка</li></ul>
+      <div class="paint" role="group" aria-label="Цвет машины"><button type="button" data-c="0" class="sel" aria-label="Красный" style="background:#b3161d"></button><button type="button" data-c="1" aria-label="Перламутр" style="background:linear-gradient(135deg,#f4f1ff,#bfe9e4 50%,#f2d3e6)"></button><button type="button" data-c="2" aria-label="Графит" style="background:#3a3d44"></button></div>
+      <div class="price"><span>Стоимость: по запросу</span><a href="#book" data-s="Кузов и покраска">Записаться →</a></div>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">Финиш</span><h2>Собрали обратно</h2>
+      <p>Показываем, что сделано, и отдаём ключи.</p>
+    </div></div>
+
+    <div class="step"><div class="box">
+      <span class="tag">В путь</span><h2>Можно ехать!</h2>
+      <p>Оставьте заявку, и мы подберём удобное время.</p>
+      <div class="row"><a class="btn main" href="#book">Записаться</a></div>
+    </div></div>
+  </div>
+</div>
+
+<section class="s" id="how">
+  <span class="tag" style="color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase">Порядок</span>
+  <h2>Как мы работаем</h2>
+  <div class="grid">
+    <div class="card"><em>1</em><h3>Заявка</h3><p>Вы пишете или звоните, мы назначаем время.</p></div>
+    <div class="card"><em>2</em><h3>Диагностика</h3><p>Осматриваем машину и объясняем, что нашли.</p></div>
+    <div class="card"><em>3</em><h3>Согласование</h3><p>Работы и стоимость обсуждаем до начала.</p></div>
+    <div class="card"><em>4</em><h3>Выдача</h3><p>Проверяем результат вместе с вами.</p></div>
+  </div>
+</section>
+
+<section class="s" id="reviews">
+  <h2>Отзывы клиентов</h2>
+  <div class="grid">
+    <div class="card empty"><span>★★★★★</span>Здесь будет отзыв вашего клиента</div>
+    <div class="card empty"><span>★★★★★</span>Здесь будет отзыв вашего клиента</div>
+    <div class="card empty"><span>★★★★★</span>Здесь будет отзыв вашего клиента</div>
+  </div>
+</section>
+
+<section class="s" id="book">
+  <h2>Запись в сервис</h2>
+  <div class="two">
+    <form id="form">
+      <input placeholder="Ваше имя" autocomplete="off" required>
+      <input placeholder="Телефон" type="tel" autocomplete="off" required>
+      <input placeholder="Марка и модель машины" autocomplete="off">
+      <select id="service" aria-label="Услуга"><option>Диагностика</option><option>Шиномонтаж</option><option>Тормозная система</option><option>Электрика</option><option>Двигатель и ТО</option><option>Подвеска</option><option>Салон</option><option>Кузов и покраска</option></select>
+      <textarea rows="3" placeholder="Что случилось?"></textarea>
+      <button class="btn main" type="submit">Отправить заявку</button>
+      <div class="ok" id="ok">Это демонстрация, заявка никуда не отправлена. На вашем сайте она может приходить вам в Telegram или на почту.</div>
+    </form>
+    <div class="contacts">
+      <div class="line"><small>Телефон</small><b>+7 (000) 000-00-00</b></div>
+      <div class="line"><small>Адрес</small><b>Ваш город, ваша улица</b></div>
+      <div class="line"><small>Часы работы</small><b>Укажем ваши часы</b></div>
+      <div class="soc"><a class="btn" href="https://telegram.org" target="_blank" rel="noopener">Telegram</a><a class="btn" href="https://www.whatsapp.com" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://vk.com" target="_blank" rel="noopener">ВКонтакте</a><a class="btn" href="https://yandex.ru/maps" target="_blank" rel="noopener">Яндекс Карты</a></div>
+      <div class="map">Здесь будет карта проезда</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Демонстрационный сайт: названия и контакты условные.<br>Нужен такой для вашего сервиса? <a href="https://t.me/khusa24" target="_blank" rel="noopener">Напишите в DANIS ИИ Студию</a> · <a href="https://danis-ai-studio.github.io/" target="_blank" rel="noopener">сайт студии</a><span class="by">3D-модель <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">«Car Concept»</a>: Eric Chadwick, Darmstadt Graphics Group GmbH, лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY 4.0</a>; логотипы убраны, детали анимированы.</span></footer>
+<a class="btn main fab" id="fab" href="#book">Записаться в сервис</a>
+<div class="wm">ДЕМО · DANIS</div>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, story=$('#story'), mini=$('#mini'), trail=$('#trail'), fab=$('#fab'), N=document.querySelectorAll('.step').length;
+  function read(){
+    var max=document.documentElement.scrollHeight-innerHeight, q=max>0?Math.min(1,scrollY/max):0;
+    mini.style.transform='translateX('+(q*(innerWidth-46))+'px)'; trail.style.width=(q*100)+'%';
+    var r=story.getBoundingClientRect(), s=-r.top/$('.step').offsetHeight, b=$('#book').getBoundingClientRect().top;
+    fab.classList.toggle('off', scrollY<innerHeight*.6 || (s>N-1.5&&r.bottom>innerHeight*.9) || b<innerHeight*.75);
+  }
+  addEventListener('scroll',read,{passive:true}); addEventListener('resize',read); read();
+  [].forEach.call(document.querySelectorAll('[data-s]'),function(a){a.addEventListener('click',function(){$('#service').value=a.dataset.s})});
+  $('#form').addEventListener('submit',function(ev){ev.preventDefault();$('#ok').style.display='block'});
+  /* старый браузер или 3D не загрузилось: показываем картинку */
+  setTimeout(function(){var l=$('#load');if(l&&!window.carReady){$('#poster').hidden=false;l.firstChild.textContent='Загружается 3D-модель…'}},12000);
+})();
+</script>
+<script type="module" src="js/car3d.js"></script>
+</body>
+</html>
