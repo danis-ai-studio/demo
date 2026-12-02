@@ -9,11 +9,11 @@
   'float h=sin(q.x*1.7+q.y*.9+t)*.5;h+=sin(q.x*3.1-q.y*2.2-t*1.3)*.22;h+=sin(q.y*4.7+q.x*1.4+t*.8)*.10;return h;}' +
   'void main(){vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y;vec2 p=(uv-.5)*vec2(a,1.)*2.4;float e=.012;float h=H(p);float hx=(H(p+vec2(e,0.))-h)/e,hy=(H(p+vec2(0.,e))-h)/e;' +
   'vec3 n=normalize(vec3(-hx*.5,-hy*.5,1.));vec3 L=normalize(vec3(-.45,.55,.7));float dif=clamp(dot(n,L),0.,1.);vec3 Hh=normalize(L+vec3(0.,0.,1.));float nh=clamp(dot(n,Hh),0.,1.);' +
-  'float spec=pow(nh,26.)*.40+pow(nh,6.)*.10;vec3 base=vec3(.968,.940,.885),shade=vec3(.875,.820,.735),hi=vec3(1.,.988,.955);' +
+  'float spec=pow(nh,26.)*.40+pow(nh,6.)*.10;vec3 base=vec3(.969,.957,.937),shade=vec3(.855,.805,.745),hi=vec3(1.,.992,.975);' +
   'vec3 col=mix(shade,base,smoothstep(.12,.85,dif));col+=hi*spec;col*=1.-.09*dot(uv-.5,uv-.5)*2.;' +
   'vec2 d=vec2(.62,.78);vec2 o=vec2(.12,1.05);vec2 w=uv-o;float along=dot(w,d),across=dot(w,vec2(-d.y,d.x));float beam=0.;' +
   'for(int i=0;i<3;i++){float fi=float(i);float c=.10+fi*.30+.05*sin(T*.05+fi*2.+S*.6);float wd=.05+.03*fi;beam+=smoothstep(wd,0.,abs(across-c))*(.5+.5*sin(T*.03+fi*3.1+S*.8));}' +
-  'beam*=smoothstep(-.2,.5,along)*(1.-smoothstep(.9,1.6,along))*(.55+.45*(sin(uv.x*3.+T*.04+S)*.5+.5));col+=vec3(1.,.93,.78)*beam*.17;gl_FragColor=vec4(col,1.);}';
+  'beam*=smoothstep(-.2,.5,along)*(1.-smoothstep(.9,1.6,along))*(.55+.45*(sin(uv.x*3.+T*.04+S)*.5+.5));col+=vec3(1.,.95,.86)*beam*.15;gl_FragColor=vec4(col,1.);}';
   function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
   var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }

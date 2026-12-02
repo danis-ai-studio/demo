@@ -1,109 +1,168 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Студия красоты Алины Хусаиновой — концепт F</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F7F4EF">
+<title>KHOUSAINOVA BEAUTY STUDIO — студия красоты в Казани</title>
 <style>
 @font-face{font-family:M;src:url(fonts/manrope-cyrillic-4.woff2) format("woff2");font-weight:200 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:M;src:url(fonts/manrope-latin-5.woff2) format("woff2");font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:S;src:url(fonts/cormorant.ttf);font-weight:400}
 @font-face{font-family:S;src:url(fonts/cormorant_italic.ttf);font-weight:400;font-style:italic}
-@font-face{font-family:S;src:url(fonts/cormorant_bold.ttf);font-weight:600 700}
-:root{--bg:#f8f3ee;--blush:#efdcd5;--sand:#eadfd1;--rose:#d9aea5;--mocha:#7d6559;--ink:#2e2624;--mut:#8b7d74;--line:#e4d8cd}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-html{background:#f6efe2}
-body{background:transparent;color:var(--ink);font:300 16px/1.7 M,sans-serif;overflow-x:hidden}
-img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
-.serif{font-family:S,Georgia,serif}
-header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;transition:background .4s}
-header.solid{background:rgba(248,243,238,.88);backdrop-filter:blur(10px)}
-.logo{display:flex;align-items:center;gap:14px}
-.mono{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:600 20px S;letter-spacing:-.04em}
-.logo span{font:400 13px/1.25 M;letter-spacing:.22em;text-transform:uppercase}
-nav{display:flex;gap:34px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-nav a:hover{color:var(--ink)}
-.right{display:flex;gap:22px;align-items:center}
-.lang{font-size:12px;letter-spacing:.14em;color:var(--mut)}.lang b{color:var(--ink);font-weight:600}.lang i{font-style:normal;margin:0 7px;opacity:.4}
-.pill{border:1px solid var(--ink);border-radius:99px;padding:12px 26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:.3s}
-.pill:hover,.pill.fill{background:var(--ink);color:var(--bg)}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5vw;padding:130px 6vw 80px;position:relative;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(50px);z-index:0;animation:drift 18s ease-in-out infinite alternate}
-.blob.b1{width:46vw;height:46vw;right:-8vw;top:-6vw;background:radial-gradient(circle,#f2d5cc,rgba(242,213,204,0) 70%)}
-.blob.b2{width:34vw;height:34vw;left:-10vw;bottom:-6vw;background:radial-gradient(circle,#e9dccb,rgba(233,220,203,0) 70%);animation-duration:24s}
-@keyframes drift{to{transform:translate(30px,-24px) scale(1.08)}}
-.hero>*{position:relative;z-index:1}
-.hero>.blob{position:absolute;z-index:0}
-.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--mocha)}
-h1{font:400 clamp(54px,7.2vw,118px)/.96 S;letter-spacing:-.02em;margin:26px 0 28px}
-h1 em{font-style:italic;color:var(--mocha)}
-.lead{max-width:430px;color:var(--mut);font-size:17px}
-.cta{display:flex;gap:26px;align-items:center;margin-top:38px;flex-wrap:wrap}
-.link{font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px}
-.photo{position:relative;justify-self:center;width:min(100%,540px)}
-.photo .arch{aspect-ratio:1/1.08;border-radius:270px 270px 18px 18px;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;transform-origin:50% 0;animation:zoom 16s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
-.photo:before{content:"";position:absolute;inset:-18px -18px 0 -18px;border:1px solid var(--rose);border-radius:290px 290px 24px 24px;z-index:-1}
-.badge{position:absolute;left:-70px;bottom:46px;width:136px;height:136px}
-.badge svg{width:100%;height:100%;animation:spin 26s linear infinite}
-.badge b{position:absolute;inset:0;display:grid;place-items:center;font:400 30px S}
-@keyframes spin{to{transform:rotate(360deg)}}
-.note{position:absolute;right:-26px;top:70px;background:#fffdfa;border-radius:16px;padding:13px 18px;font-size:12px;letter-spacing:.04em;box-shadow:0 18px 40px -20px #5a3c2e55}
-.note b{display:block;font:600 19px S;letter-spacing:0}
-.facts{display:flex;gap:44px;margin-top:50px}.facts div b{display:block;font:400 42px S;line-height:1}.facts span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:20px 0}
-.marq div{display:inline-block;animation:mq 40s linear infinite;font:italic 400 30px S;color:var(--mocha)}
-.marq span{padding:0 30px}.marq i{font-style:normal;color:var(--rose)}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:120px 6vw}
-.tag{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--mocha)}
-h2{font:400 clamp(38px,4.8vw,70px)/1.02 S;letter-spacing:-.015em;margin:16px 0 50px}h2 em{font-style:italic;color:var(--mocha)}
-.list{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:70px 1.1fr 1.4fr 60px;align-items:center;gap:20px;padding:34px 8px;border-bottom:1px solid var(--line);position:relative;transition:.35s}
-.row:hover{background:var(--blush);padding-left:26px}
-.row .n{font:italic 400 22px S;color:var(--rose)}.row b{font:400 clamp(28px,3vw,44px) S}.row p{color:var(--mut);font-size:15px;max-width:330px}.row .ar{font-size:22px;justify-self:end}
-.row .prev{position:absolute;right:11%;top:50%;width:130px;height:90px;border-radius:12px;overflow:hidden;transform:translateY(-50%) scale(.8);opacity:0;transition:.35s}
-.row .prev img{width:100%;height:100%;object-fit:cover}.row:hover .prev,.row.show .prev{opacity:1;transform:translateY(-50%) scale(1)}
-/* история окрашивания */
-.story{height:560vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding:0 6vw;background:linear-gradient(120deg,var(--blush),var(--sand));overflow:hidden}
-.stage .txt{position:relative;height:300px}
-.stage .st{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:.6s}
-.stage .st.on{opacity:1;transform:none}
-.stage .st h3{font:400 clamp(44px,5.6vw,86px)/1 S;margin:14px 0 18px}
-.stage .st p{max-width:380px;color:var(--mocha);font-size:17px}
-.dots{display:flex;gap:14px;margin-top:310px}
-.dots i{width:34px;height:34px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px var(--mocha) inset;transition:.4s;opacity:.55}.dots i.on{opacity:1;transform:scale(1.25);box-shadow:0 0 0 2px var(--ink)}
-.hairwrap{height:100vh;display:flex;align-items:center;justify-content:center;padding-top:60px}
-.hairwrap canvas{height:84vh;width:auto;aspect-ratio:600/760;filter:drop-shadow(0 40px 40px rgba(90,60,46,.22))}
-.progress{position:absolute;left:6vw;right:6vw;bottom:34px;height:1px;background:#fff9}.progress b{display:block;height:100%;width:0;background:var(--ink)}
-.team{display:flex;gap:26px;overflow:hidden}
-.m{flex:0 0 240px}.m .ph{aspect-ratio:3/4;border-radius:120px 120px 0 0;overflow:hidden;background:var(--sand);transition:.5s}.m:hover .ph{border-radius:12px}
-.m img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.m b{display:block;font:400 26px S;margin-top:16px}.m span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.q{max-width:900px;margin:0 auto;text-align:center}
-.q p{font:italic 400 clamp(30px,3.6vw,52px)/1.2 S}.q span{display:block;margin-top:26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.stars{color:var(--rose);letter-spacing:.4em;font-size:18px;margin-bottom:20px}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:16px}
-.gal img{width:100%;height:100%;object-fit:cover;border-radius:120px 120px 14px 14px;filter:saturate(.85)}.gal .w{grid-column:span 2;border-radius:14px}
-.contact{background:rgba(239,220,213,.58);display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-radius:0}
-.contact .ln{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #d9c3bb}.contact .ln span{color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.map{border-radius:200px 200px 0 0;background:linear-gradient(35deg,transparent 45%,#fff8 45% 47%,transparent 47%),linear-gradient(-55deg,transparent 60%,#fff8 60% 62%,transparent 62%),#f3e6df;min-height:320px;display:grid;place-items:center;color:var(--mut);font-size:12px;letter-spacing:.2em}
-footer{text-align:center;padding:30px 20px 100px;color:var(--mut);font-size:12px;letter-spacing:.12em}
-.rv{opacity:0;transform:translateY(26px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+:root{--ivory:#F7F4EF;--champ:#E8DFD3;--cash:#CDBBA8;--taupe:#A18B79;--cocoa:#6B5046;--esp:#292522;
+--bg:#F7F4EF;--blush:#E8DFD3;--sand:#E8DFD3;--rose:#CDBBA8;--mocha:#6B5046;--ink:#292522;--mut:#8a7667;--line:#E8DFD3;--ease:cubic-bezier(.22,.61,.36,1);--mask:cubic-bezier(.77,0,.18,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{background:#F7F4EF;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:transparent;color:var(--esp);font:300 16px/1.7 M,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+em{font-style:italic}
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.tag{font:400 11px/1.4 M;letter-spacing:.3em;text-transform:uppercase;color:var(--cocoa)}
+h1,h2,h3{font-family:S;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(44px,6.2vw,96px)}
+section{padding:clamp(80px,12vw,170px) 6vw;position:relative}
+.btn{display:inline-flex;align-items:center;gap:14px;font:400 12px/1 M;letter-spacing:.22em;text-transform:uppercase;padding:20px 34px;border:1px solid var(--esp);background:transparent;color:var(--esp);cursor:pointer;position:relative;overflow:hidden;transition:color .6s var(--ease)}
+.btn:before{content:"";position:absolute;inset:0;background:var(--esp);transform:translateY(101%);transition:transform .7s var(--mask);z-index:-1}
+.btn:hover{color:var(--ivory)}.btn:hover:before{transform:none}
+.btn.solid{background:var(--esp);color:var(--ivory)}.btn.solid:before{background:var(--cocoa)}
+.lnk{font:400 12px/1 M;letter-spacing:.22em;text-transform:uppercase;position:relative;padding-bottom:7px;display:inline-block}
+.lnk:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform-origin:right;transition:transform .8s var(--mask)}
+.lnk:hover:after{transform:scaleX(.3);transform-origin:left}
+/* header */
+#hd{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:26px 6vw;transition:background .6s,padding .6s,box-shadow .6s}
+#hd.solid{background:rgba(247,244,239,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px 6vw;box-shadow:0 1px 0 var(--champ)}
+.logo{font:500 12px/1.3 M;letter-spacing:.42em;text-transform:uppercase}
+.logo span{display:block;font-weight:300;letter-spacing:.42em;color:var(--cocoa)}
+#hd nav{display:flex;gap:38px}#hd nav a{font:400 11px M;letter-spacing:.24em;text-transform:uppercase;position:relative;padding:6px 0}
+#hd nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--esp);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--mask)}
+#hd nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.hr{display:flex;align-items:center;gap:26px}
+.lang{font:400 11px M;letter-spacing:.2em;color:var(--taupe)}.lang b{color:var(--esp);font-weight:500}.lang i{font-style:normal;margin:0 6px}.lang a:hover{color:var(--esp)}
+.hr .btn{padding:14px 24px}
+#bg{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;position:relative}
+#bg:before,#bg:after{content:"";position:absolute;left:9px;right:9px;height:1px;background:var(--esp);transition:.4s var(--ease)}#bg:before{top:16px}#bg:after{top:25px}
+body.mn #bg:before{top:20px;transform:rotate(45deg)}body.mn #bg:after{top:20px;transform:rotate(-45deg)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:end;padding:150px 6vw 90px}
+.hero h1{font-size:clamp(58px,9.4vw,168px);line-height:.92;margin:26px 0 30px}
+.hero h1 em{display:block;color:var(--cocoa);padding-left:.6em}
+.hero .sub{max-width:430px;font-size:18px;color:var(--cocoa);margin-bottom:46px}
+.hero .ctas{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.hero .pic{position:relative;aspect-ratio:4/5.2;max-height:78vh;justify-self:end;width:100%;max-width:520px}
+.hero .pic:before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--cash);z-index:-1}
+.hero .pic .mk,.fd .pic .mk{position:absolute;inset:0}.fd .pic{position:relative}
+.scr{position:absolute;left:6vw;bottom:34px;font:400 10px M;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe);display:flex;align-items:center;gap:14px}
+.scr:after{content:"";width:60px;height:1px;background:var(--taupe);transform-origin:left;animation:ln 3s var(--mask) infinite}
+@keyframes ln{0%{transform:scaleX(0)}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+/* images with mask reveal */
+.mk{position:relative;overflow:hidden;background:var(--champ)}
+.pw{position:absolute;left:0;right:0;top:-7%;bottom:-7%;will-change:transform}
+.pw img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+a:hover>.mk .pw img,.mk:hover .pw img{transform:scale(1.06)}
+.cp{position:absolute;inset:0}html.js .cp{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s var(--mask)}html.js .mk.in .cp{clip-path:inset(0)}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}html.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
+/* philosophy */
+.phil{display:grid;grid-template-columns:repeat(12,1fr);gap:0 2vw;align-items:start}
+.phil .tag{grid-column:1/5}.phil h2{grid-column:1/9;margin:22px 0 0}
+.phil p{grid-column:6/12;font-size:clamp(18px,1.6vw,23px);line-height:1.75;color:var(--cocoa);margin-top:50px;max-width:640px}
+.facts{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:90px;border-top:1px solid var(--cash)}
+.facts div{padding-top:26px}.facts b{display:block;font:400 clamp(48px,6vw,92px)/1 S}.facts span{font:400 11px M;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe)}
+/* services */
+.sv h2{margin:22px 0 90px}
+.sg{display:grid;grid-template-columns:repeat(12,1fr);gap:70px 2vw}
+.sg>a{display:block}
+.sg .mk{aspect-ratio:4/5}
+.a1{grid-column:1/6}.a2{grid-column:7/12;margin-top:130px}.a3{grid-column:2/7}.a4{grid-column:8/13;margin-top:90px}
+.a5{grid-column:1/6;margin-top:30px}.a6{grid-column:7/12;margin-top:150px}.a7{grid-column:3/8}.a8{grid-column:9/13;margin-top:100px}
+.a2 .mk,.a6 .mk{aspect-ratio:1/1.12}.a4 .mk,.a8 .mk{aspect-ratio:3/4}.a3 .mk{aspect-ratio:1/1.25}
+.si{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin-top:24px;align-items:baseline}
+.si .n{font:400 12px M;letter-spacing:.2em;color:var(--taupe)}
+.si .en{font:400 10px M;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe)}
+.si h3{grid-column:1/3;font-size:clamp(34px,3.4vw,52px)}
+.si p{grid-column:1/3;color:var(--cocoa);max-width:340px}
+.si .lnk{grid-column:1/3;margin-top:10px}
+/* picker */
+.pick{background:rgba(232,223,211,.45)}
+.pick h2{margin:22px 0 60px}
+.pk{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:center}
+.tabs{border-radius:0!important}.tabs button{border-radius:0!important}
+.chip i,.res i{border-radius:50%}.res{border-radius:0!important;background:rgba(247,244,239,.7)!important}.drop{border-radius:0!important;border-color:var(--taupe)!important}
+#photoC{border-radius:0!important}
+.ctl .btn{margin-top:6px}
+/* portfolio */
+.pf h2{margin:22px 0 22px}
+.pf .note{color:var(--cocoa);max-width:520px;margin-bottom:54px}
+.flt{display:flex;flex-wrap:wrap;gap:10px 34px;margin-bottom:56px;border-bottom:1px solid var(--cash);padding-bottom:20px}
+.flt button{background:none;border:0;cursor:pointer;font:400 11px M;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);padding:6px 0;position:relative;transition:color .5s}
+.flt button.on,.flt button:hover{color:var(--esp)}
+.flt button:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--esp);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--mask)}
+.flt button.on:after{transform:scaleX(1);transform-origin:left}
+.gl{columns:4;column-gap:16px}
+.gl .it{break-inside:avoid;margin-bottom:16px;cursor:zoom-in;display:block;width:100%;border:0;background:var(--champ);padding:0;overflow:hidden;position:relative}
+.gl .it img{width:100%;height:auto;transition:transform 1.6s var(--ease)}.gl .it:hover img{transform:scale(1.05)}
+.gl .it.hide{display:none}
+/* founder */
+.fd{display:grid;grid-template-columns:repeat(12,1fr);gap:0 2vw;align-items:center}
+.fd .pic{grid-column:1/6;aspect-ratio:4/5.3}
+.fd .tx{grid-column:7/13}.fd h2{margin:22px 0 40px}.fd p{color:var(--cocoa);font-size:18px;max-width:540px;margin-bottom:22px}
+/* team */
+.tm h2{margin:22px 0 80px}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:50px 22px}
+.tg>div:nth-child(even){margin-top:60px}
+.tg .mk{aspect-ratio:3/4}
+.tg h3{font-size:32px;margin-top:18px}.tg .tag{display:block;margin-top:6px;line-height:1.5}.tg .lnk{margin-top:12px;font-size:10px}
+/* atmosphere */
+.at h2{margin:22px 0 70px}
+.ag{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:90px}
+.ag .mk{aspect-ratio:4/5}
+.ag>:nth-child(1){grid-column:1/6;aspect-ratio:5/4}.ag>:nth-child(2){grid-column:6/9}.ag>:nth-child(3){grid-column:9/13;margin-top:70px}
+.ag>:nth-child(4){grid-column:2/6;aspect-ratio:1/1}.ag>:nth-child(5){grid-column:6/9;margin-top:-50px}.ag>:nth-child(6){grid-column:9/13;aspect-ratio:1/1}
+.rsn{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}.rsn div{border-top:1px solid var(--cash);padding-top:20px}
+.rsn b{display:block;font:400 28px/1.1 S;margin:8px 0 10px}.rsn p{color:var(--cocoa);font-size:15px}
+/* reviews */
+.rvs{background:rgba(232,223,211,.45)}
+.rvs h2{margin:22px 0 22px}.rvs .rt{color:var(--cocoa);margin-bottom:80px;letter-spacing:.04em}
+.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:0 7vw}
+.rg blockquote{padding:44px 0;border-top:1px solid var(--cash);position:relative}
+.rg blockquote:before{content:"“";font:400 110px/.6 S;color:var(--cash);display:block;margin-bottom:8px}
+.rg p{font:400 clamp(22px,2vw,28px)/1.4 S}
+.rg cite{display:block;margin-top:22px;font:400 11px M;letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--taupe)}
+/* finale */
+.fn{min-height:92vh;display:grid;align-content:center;text-align:center;justify-items:center;padding-top:160px;padding-bottom:140px}
+.fn h2{font-size:clamp(52px,8vw,140px);max-width:12em;line-height:.96}.fn h2 em{color:var(--cocoa)}
+.fn .s{font-size:19px;color:var(--cocoa);margin:34px 0 54px}
+.ctg{display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;padding:70px 6vw 120px;border-top:1px solid var(--cash);margin:0 6vw;padding-left:0;padding-right:0}
+.ctg span{font:400 10px M;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);display:block;margin-bottom:12px}
+.ctg b{display:block;font:400 22px/1.3 S;margin-bottom:12px}.ctg .lnk{font-size:10px}
+footer{padding:0 6vw 90px;font:400 10px M;letter-spacing:.24em;color:var(--taupe);text-align:center}
 .fab{display:none}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(41,37,34,.94);z-index:100;display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}#lb img{max-width:88vw;max-height:88vh;object-fit:contain}
+#lb button{position:absolute;background:none;border:1px solid #f7f4ef66;color:#f7f4ef;width:52px;height:52px;cursor:pointer;font:300 24px/1 S;transition:.4s}
+#lb button:hover{background:#f7f4ef;color:var(--esp)}
+#lb .x{top:24px;right:24px}#lb .p{left:24px;top:50%}#lb .n{right:24px;top:50%}
+.dm{position:fixed;right:12px;bottom:12px;z-index:60;font:500 10px/1 M;letter-spacing:.2em;color:#29252299;border:1px solid #29252233;padding:7px 12px;background:#f7f4efcc;pointer-events:none}
+/* adaptive */
+@media(max-width:1100px){.gl{columns:3}.tg{grid-template-columns:repeat(3,1fr)}.tg>div:nth-child(even){margin-top:0}.tg>div:nth-child(3n+2){margin-top:50px}.rsn{grid-template-columns:repeat(2,1fr);gap:40px 4vw}.ctg{grid-template-columns:repeat(3,1fr);gap:40px 3vw}}
 @media(max-width:860px){
- nav,.right .pill{display:none}header{padding:14px 18px}.logo span{font-size:11px}.mono{width:40px;height:40px}
- .hero{grid-template-columns:1fr;padding:100px 20px 50px;min-height:0;gap:36px}.photo{width:min(86%,340px)}.badge{left:-26px;width:104px;height:104px}.note{right:-12px}
- h1{font-size:58px}.facts{gap:24px}.facts div b{font-size:32px}
- section{padding:72px 20px}.row{grid-template-columns:34px 1fr 30px;padding:24px 4px}.row p{display:none}.row .prev{display:none}
- .story{height:620vh}.stage{grid-template-columns:1fr;grid-template-rows:55% 45%;padding:0 20px;gap:0;align-items:start}.hairwrap{order:-1;height:100%;padding-top:64px;align-items:flex-start}.hairwrap canvas{height:100%;max-height:50vh}
- .stage .txt{height:auto;min-height:200px}.stage .st h3{font-size:44px}.dots{margin-top:210px;gap:10px}.dots i{width:28px;height:28px}
- .gal{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px}.gal .w{grid-column:span 2}.contact{grid-template-columns:1fr}.m{flex-basis:190px}
- .fab{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:40;justify-content:center}
+ #hd nav,.hr .lang{display:none}#bg{display:block}.hr .btn{display:none}
+ body.mn #hd nav{display:flex;position:fixed;inset:0;background:var(--ivory);flex-direction:column;justify-content:center;align-items:center;gap:30px;z-index:-1}body.mn #hd nav a{font-size:15px;letter-spacing:.3em}
+ .mnl{display:none}body.mn .mnl{display:block;position:fixed;bottom:110px;left:0;right:0;text-align:center;z-index:60}
+ .hero{grid-template-columns:1fr;gap:40px;padding:120px 22px 70px;align-items:start}.hero .pic{max-height:none;justify-self:center;max-width:440px}.hero .pic:before{inset:-12px 12px 12px -12px}.scr{display:none}
+ section{padding:80px 22px}
+ .phil{display:block}.phil p{margin-top:36px}.facts{grid-template-columns:1fr;margin-top:56px}.facts div{border-bottom:1px solid var(--champ);padding-bottom:22px}
+ .sg{display:block}.sg>a{margin:0 0 64px!important}.sg .mk{aspect-ratio:4/5!important}
+ .pk{grid-template-columns:1fr;gap:24px}
+ .gl{columns:2;column-gap:10px}.gl .it{margin-bottom:10px}.flt{gap:6px 22px;margin-bottom:34px}
+ .fd{display:block}.fd .pic{margin-bottom:44px}
+ .tg{grid-template-columns:repeat(2,1fr);gap:36px 14px}.tg>div{margin-top:0!important}.tg>div:nth-child(even){margin-top:34px!important}.tg h3{font-size:27px}
+ .ag{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ag>*{grid-column:auto!important;margin:0!important;aspect-ratio:4/5!important}.ag>:nth-child(1){grid-column:1/3!important;aspect-ratio:5/4!important}
+ .rsn{grid-template-columns:1fr;gap:32px}.rg{grid-template-columns:1fr}
+ .fn{min-height:80vh}.ctg{grid-template-columns:1fr 1fr;margin:0 22px;gap:38px 14px;padding-bottom:140px}
+ .fab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;justify-content:center;background:var(--esp);color:var(--ivory);padding:20px;font:400 12px/1 M;letter-spacing:.24em;text-transform:uppercase;transition:opacity .4s}
+ .dm{bottom:72px}
+ #lb .p{left:8px;top:auto;bottom:24px}#lb .n{right:8px;top:auto;bottom:24px}
 }
-
-.pick{background:linear-gradient(120deg,rgba(244,230,223,.42),rgba(248,243,238,.16));padding:110px 6vw}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .cp{clip-path:none;transition:none}html.js .rv{opacity:1;transform:none;transition:none}.pw img,.gl .it img{transition:none}.scr:after{animation:none}}
 .pk{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:center}
 .pkv{display:grid;place-items:center;position:relative}
 .pkv canvas{height:min(78vh,720px);width:auto;aspect-ratio:600/760;filter:drop-shadow(0 34px 34px rgba(90,60,46,.2))}
@@ -116,111 +175,47 @@ footer{text-align:center;padding:30px 20px 100px;color:var(--mut);font-size:12px
 .chip.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink);transform:scale(1.08)}.chip.on{color:var(--ink)}
 .ctl label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mocha);margin:20px 0 10px}
 .ctl label span{color:var(--mut);letter-spacing:.04em;text-transform:none}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#ddd;box-shadow:0 0 0 1px #0001 inset}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 12px #0003;cursor:grab}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab}
+.pick input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;outline:none;background:#ddd;box-shadow:0 0 0 1px #0001 inset}
+.pick input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 12px #0003;cursor:grab}
+.pick input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab}
 .chk{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-size:14px;color:var(--ink);cursor:pointer}.chk input{width:20px;height:20px;accent-color:#2e2624}
 .res{margin:30px 0 22px;padding:20px 24px;border-radius:20px;background:#fff9;display:flex;align-items:center;gap:18px}
 .res i{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 1px #0002 inset;flex:none}.res b{display:block;font:400 30px S;line-height:1.1}.res span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .drop{border:1px dashed var(--mocha);border-radius:26px;padding:56px 26px;text-align:center;background:#fff7;color:var(--mut)}
 .drop b{display:block;font:400 28px S;color:var(--ink);margin-bottom:10px}
 .priv{font-size:12px;color:var(--mut);margin-top:14px;display:flex;gap:10px;align-items:center}
-@media(max-width:860px){.pick{padding:70px 20px}.pk{grid-template-columns:1fr;gap:20px}.pkv canvas{height:46vh}.chips{grid-template-columns:repeat(5,1fr)}.chip i{width:38px;height:38px}}
-
-.svc-story{height:800vh;position:relative}
-.ss-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:3vw;padding:0 6vw;background:linear-gradient(120deg,#f3e5de,#f8f3ee 62%);overflow:hidden}
-.ss-left{position:relative;height:74vh}
-.ss-num{font:italic 400 22px S;color:var(--rose);margin-bottom:12px;letter-spacing:.05em}
-.ss-items{position:relative;height:calc(100% - 70px)}
-.ss-it{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:.55s;pointer-events:none}
-.ss-it.on{opacity:1;transform:none;pointer-events:auto}
-.ss-it h3{font:400 clamp(44px,5vw,78px)/1 S;margin:10px 0 16px}
-.ss-it p{color:var(--mocha);max-width:420px;font-size:17px}
-.mmx{display:flex;flex-direction:column;gap:14px;margin-top:26px}
-.mx{display:flex;align-items:center;gap:18px}
-.mx .ph{width:84px;height:106px;border-radius:42px 42px 10px 10px;overflow:hidden;background:var(--sand);flex:none;box-shadow:0 14px 28px -14px #5a3c2e66}
-.mx img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.mx b{display:block;font:400 28px S;line-height:1.1}.mx span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.mx a{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);width:max-content;padding-bottom:2px}
-.ss-dots{position:absolute;left:0;bottom:0;display:flex;gap:10px}
-.ss-dots i{width:9px;height:9px;border-radius:50%;background:var(--rose);opacity:.4;transition:.4s}.ss-dots i.on{opacity:1;transform:scale(1.5);background:var(--ink)}
-.ss-art{display:grid;place-items:center}
-.ss-box{position:relative;height:84vh;aspect-ratio:600/760;filter:drop-shadow(0 30px 34px rgba(90,60,46,.18))}
-.ss-box svg,.ss-box canvas{position:absolute;inset:0;width:100%;height:100%}
-.ss-box canvas{opacity:0;transition:opacity .5s}.ss-box canvas.on{opacity:1}
-.ss-box svg>g{transition:opacity .5s}
-.ss-progress{position:absolute;left:6vw;right:6vw;bottom:30px;height:1px;background:#fff9}.ss-progress b{display:block;height:100%;width:0;background:var(--ink)}
-@media(max-width:860px){
- .svc-story{height:860vh}.ss-stage{grid-template-columns:1fr;grid-template-rows:47% 53%;padding:0 18px;gap:0;align-items:start}
- .ss-art{order:-1;padding-top:60px;align-items:start;height:100%;min-height:0}.ss-box{height:100%;width:auto}
- .ss-left{height:100%;padding-top:14px}.ss-it h3{font-size:42px;margin:6px 0 10px}.ss-it p{font-size:14.5px}.mmx{margin-top:14px;gap:8px}.mx .ph{width:60px;height:76px;border-radius:30px 30px 8px 8px}.mx b{font-size:22px}
- .ss-dots{display:none}.ss-num{margin-bottom:4px}.mx a{display:none}
-}
-
-#auto{position:absolute;right:6vw;bottom:52px;z-index:5;border:1px solid var(--ink);border-radius:99px;background:#fffc;color:var(--ink);font:400 12px M,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 20px;cursor:pointer;transition:.3s}
-#auto.on{background:var(--ink);color:var(--bg)}
-@media(max-width:860px){#auto{right:14px;bottom:20px;padding:9px 14px;font-size:11px}}
 #photoC{aspect-ratio:auto;width:auto;height:auto;max-width:100%;max-height:min(78vh,720px);border-radius:24px;box-shadow:0 34px 34px -20px rgba(90,60,46,.3)}
 .drop{margin-bottom:22px}
-
-#pf{position:absolute;inset:0}
-.pfg{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}.pfg.on{opacity:1}
-.pm{position:absolute;left:13%;top:3%;width:74%;height:82%;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 40px 60px -30px rgba(70,45,30,.55);background:var(--sand)}
-.pa,.pb{position:absolute;aspect-ratio:3/4;border:6px solid #fffdfa;border-radius:16px;overflow:hidden;box-shadow:0 26px 40px -18px rgba(70,45,30,.5);background:var(--sand)}
-.pa{left:-3%;bottom:1%;width:40%}.pb{right:-3%;top:14%;width:34%}
-.pm img,.pa img,.pb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
-.pm img{object-position:50% 30%}
-
-.svc{padding:40px 6vw 60px}
-.svb{display:grid;grid-template-columns:.85fr 1.15fr;gap:4vw;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
-.svb:nth-child(even){grid-template-columns:1.15fr .85fr}.svb:nth-child(even) .svt{order:2}
-.svt h3{font:400 clamp(44px,5vw,76px)/1 S;margin:10px 0 16px}.svt p{color:var(--mocha);max-width:420px;font-size:17px}
-.cf{position:relative;height:min(560px,70vw);perspective:1500px;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}.cf.dg{cursor:grabbing}
-.cf .st{position:absolute;inset:0;transform-style:preserve-3d}
-.cf .it{position:absolute;left:50%;top:50%;aspect-ratio:3/4;border:6px solid #fffdfa;border-radius:18px;overflow:hidden;box-shadow:0 36px 50px -26px rgba(70,45,30,.6);background:var(--sand);will-change:transform}
-.cf .it img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.cf .pv,.cf .nx{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:#fffc;color:var(--ink);font:300 26px/1 S;cursor:pointer;z-index:200;display:grid;place-items:center;padding-bottom:4px;transition:.25s}
-.cf .pv{left:0}.cf .nx{right:0}.cf .pv:hover,.cf .nx:hover{background:var(--ink);color:var(--bg)}
-.cf .dt{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:9px;z-index:200}
-.cf .dt i{width:8px;height:8px;border-radius:50%;background:var(--rose);opacity:.45;cursor:pointer;transition:.3s}.cf .dt i.on{opacity:1;background:var(--ink);transform:scale(1.35)}
-.cf .hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:200;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mocha);background:#fffc;padding:7px 14px;border-radius:99px;transition:opacity .6s;pointer-events:none;animation:nudge 2.4s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(calc(-50% + 8px))}}
-@media(max-width:860px){.svc{padding:30px 18px 40px}.svb,.svb:nth-child(even){grid-template-columns:1fr;gap:18px;padding:40px 0}.svb:nth-child(even) .svt{order:0}.svt h3{font-size:44px}.cf{height:min(430px,112vw)}.cf .pv,.cf .nx{width:40px;height:40px}}
-@media(max-width:860px){.dm{bottom:76px!important}}
-#silk{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
-.blob,.hero>.blob{display:none!important}
-</style></head><body>
+</style>
+<script>document.documentElement.className="js"</script></head><body>
 <canvas id="silk" aria-hidden="true"></canvas>
-<header id="hd"><a class="logo"><div class="mono">AX</div><span>Студия красоты<br>Алины Хусаиновой</span></a>
-<nav><a>Услуги</a><a>Цвет</a><a>Мастера</a><a>Отзывы</a><a>Контакты</a></nav>
-<div class="right"><div class="lang"><b>RU</b><i>/</i><a href="tt/">TT</a><i>/</i><a href="en/">EN</a></div><a class="pill">Записаться</a></div></header>
+<header id="hd"><a class="logo" href="#top">KHOUSAINOVA<span>BEAUTY STUDIO</span></a>
+<nav><a href="#svc">Услуги</a><a href="#port">Портфолио</a><a href="#about">О студии</a><a href="#team">Мастера</a><a href="#contact">Контакты</a></nav>
+<div class="hr"><div class="lang"><b>RU</b><i>/</i><a href="tt/">TT</a><i>/</i><a href="en/">EN</a></div><a class="btn" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться</a><button id="bg" aria-label="Меню"></button></div></header>
 
+<main id="top">
 <div class="hero">
- <div class="blob b1"></div><div class="blob b2"></div>
  <div>
-  <div class="eyebrow">Казань · салон полного цикла</div>
-  <h1>Красота<br>в <em>деталях</em></h1>
-  <p class="lead">Ногти, волосы, макияж, перманент, брови, ресницы и эпиляция — под одной крышей, в руках одной команды мастеров.</p>
-  <div class="cta"><a class="pill fill">Записаться онлайн</a><a class="link">Смотреть услуги</a></div>
-  <div class="facts"><div><b>500+</b><span>клиенток</span></div><div><b>5.0</b><span>Яндекс.Карты</span></div><div><b>2023</b><span>мы с вами</span></div></div>
+  <div class="tag rv">Казань · студия красоты · с 2023 года</div>
+  <h1 class="rv d1">Красота, которую <em>чувствуешь.</em></h1>
+  <p class="sub rv d2">Искусство ухода за собой в студии красоты Алины Хусаиновой.</p>
+  <div class="ctas rv d3"><a class="btn solid" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться в студию</a><a class="lnk" href="#svc">Смотреть услуги</a></div>
  </div>
- <div class="photo">
-  <div class="arch"><img src="https://khousainova-studio.ru/images/portfolio/hero-alina.jpg" alt=""></div>
-  <div class="badge"><svg viewBox="0 0 140 140"><defs><path id="c" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><circle cx="70" cy="70" r="68" fill="#f8f3ee"/><text font-family="M" font-size="10.5" letter-spacing="3.2" fill="#2e2624"><textPath href="#c">ЛУЧШЕЕ МЕСТО 2026 · ЯНДЕКС.КАРТЫ ·</textPath></text></svg><b>★</b></div>
-  <div class="note"><b>Онлайн-запись</b>на любой день недели</div>
- </div>
+ <div class="pic"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-2.jpg" alt="" decoding="async"></div></div></div></div>
+ <div class="scr">Листайте</div>
 </div>
-<div class="marq"><div><span>Маникюр</span><i>✦</i><span>Окрашивание</span><i>✦</i><span>Брови</span><i>✦</i><span>Ресницы</span><i>✦</i><span>Перманент</span><i>✦</i><span>Эпиляция</span><i>✦</i><span>Макияж</span><i>✦</i><span>Маникюр</span><i>✦</i><span>Окрашивание</span><i>✦</i><span>Брови</span><i>✦</i><span>Ресницы</span><i>✦</i><span>Перманент</span><i>✦</i><span>Эпиляция</span><i>✦</i><span>Макияж</span><i>✦</i></div></div>
 
-<section class="svc" id="svc"></section>
+<section class="phil" id="about0"><div class="tag rv">Философия</div><h2 class="rv d1">Роскошь быть <em>собой.</em></h2><p class="rv d2">Красота начинается с ощущения себя. С мягкости волос, гладкости кожи, уверенности во взгляде и гармонии каждой детали. Мы создаём пространство, где уход за собой становится вашим личным ритуалом.</p>
+<div class="facts"><div class="rv"><b>500+</b><span>клиенток, которые нам доверяют</span></div><div class="rv d1"><b>5.0</b><span>оценка на Яндекс.Картах</span></div><div class="rv d2"><b>5+</b><span>средний опыт мастеров</span></div></div></section>
 
+<section class="sv" id="svc"><div class="tag rv">Услуги</div><h2 class="rv d1">Искусство <em>ухода</em></h2><div class="sg"><a class="a1" href="https://khousainova-studio.ru/nails.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/nails-aliya-2.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">01</span><span class="en">Nails</span><h3>Ногтевой сервис</h3><p>Безупречность до кончиков пальцев.</p><span class="lnk">Подробнее →</span></div></a><a class="a2" href="https://khousainova-studio.ru/hair.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-2.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">02</span><span class="en">Hair</span><h3>Волосы</h3><p>Мягкость шёлка. Естественное сияние.</p><span class="lnk">Подробнее →</span></div></a><a class="a3" href="https://khousainova-studio.ru/makeup.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/makeup-liliya-4.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">03</span><span class="en">Makeup & Permanent</span><h3>Макияж и перманент</h3><p>Искусство подчёркивать естественное.</p><span class="lnk">Подробнее →</span></div></a><a class="a4" href="https://khousainova-studio.ru/epilation.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/epilation-maria-master.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">04</span><span class="en">Hair removal</span><h3>Эпиляция</h3><p>Кожа, нежная как шёлк.</p><span class="lnk">Подробнее →</span></div></a><a class="a5" href="https://khousainova-studio.ru/lashes.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/lashes-oksana-3.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">05</span><span class="en">Lash extensions</span><h3>Наращивание ресниц</h3><p>Выразительность без лишних слов.</p><span class="lnk">Подробнее →</span></div></a><a class="a6" href="https://khousainova-studio.ru/lamination.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-2.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">06</span><span class="en">Lash lamination</span><h3>Ламинирование ресниц</h3><p>Лёгкость естественного изгиба.</p><span class="lnk">Подробнее →</span></div></a><a class="a7" href="https://khousainova-studio.ru/brows.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/brows-aliya-2.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">07</span><span class="en">Brows</span><h3>Брови</h3><p>Гармония каждой линии.</p><span class="lnk">Подробнее →</span></div></a><a class="a8" href="https://khousainova-studio.ru/portfolio.html" target="_blank" rel="noopener"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-5.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="si rv"><span class="n">08</span><span class="en">Portfolio</span><h3>Портфолио</h3><p>Красота в деталях.</p><span class="lnk">Подробнее →</span></div></a></div></section>
 
-<section class="pick" id="pick"><div class="tag rv">Примерка цвета</div><h2 class="rv">Подберите <em>свой оттенок</em></h2>
+<section class="pick" id="pick"><div class="tag rv">Примерка цвета</div><h2 class="rv d1">Подберите <em>свой оттенок</em></h2>
 <div class="pk"><div class="pkv"><canvas id="hair2"></canvas><canvas id="photoC" style="display:none"></canvas></div>
 <div class="ctl">
  <div class="tabs"><button class="on" data-m="demo">На образце</button><button data-m="photo">На моём фото</button></div>
  <div id="panePhoto" hidden>
-  <div class="drop"><b>Загрузите своё фото</b>Оттенок примерится на ваши волосы. Фото обрабатывается прямо на вашем устройстве и никуда не отправляется.<br><br><label class="pill fill" style="display:inline-block;cursor:pointer">Выбрать фото<input type="file" id="ph" accept="image/*" hidden></label></div>
+  <div class="drop"><b>Загрузите своё фото</b>Оттенок примерится на ваши волосы. Фото обрабатывается прямо на вашем устройстве и никуда не отправляется.<br><br><label class="btn solid" style="cursor:pointer">Выбрать фото<input type="file" id="ph" accept="image/*" hidden></label></div>
   <div class="priv" id="phNote">Подойдёт портрет при хорошем свете, где волосы хорошо видны.</div>
  </div>
  <div id="paneDemo">
@@ -230,83 +225,38 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <label>Переход к светлым кончикам <span id="vO"></span></label><input type="range" id="sO" min="0" max="100" value="0">
   <label class="chk"><input type="checkbox" id="cR"> Тёмные корни</label>
   <div class="res"><i id="sw"></i><div><span>Ваш оттенок</span><b id="nm">—</b></div></div>
-  <a class="pill fill">Записаться на этот оттенок</a>
+  <a class="btn solid">Записаться на этот оттенок</a>
  </div>
 </div></div></section>
 
+<section class="pf" id="port"><div class="tag rv">Портфолио</div><h2 class="rv d1">Совершенство в <em>деталях.</em></h2><p class="note rv">Реальные работы мастеров студии. Нажмите на фото, чтобы увидеть его целиком.</p>
+<div class="flt rv"><button data-c="all" class="on">Все</button><button data-c="hair" class="">Волосы</button><button data-c="nails" class="">Ногти</button><button data-c="makeup" class="">Макияж и перманент</button><button data-c="brows" class="">Брови</button><button data-c="lashes" class="">Ресницы</button><button data-c="lam" class="">Ламинирование</button><button data-c="epil" class="">Эпиляция</button></div><div class="gl"><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-liliya-4.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-liliya-4.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="nails" data-full="https://khousainova-studio.ru/images/portfolio/nails-aliya-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/nails-aliya-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lashes" data-full="https://khousainova-studio.ru/images/portfolio/lashes-oksana-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-oksana-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="brows" data-full="https://khousainova-studio.ru/images/portfolio/brows-aliya-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/brows-aliya-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-karina-5.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-karina-5.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="nails" data-full="https://khousainova-studio.ru/images/portfolio/nails-azaliya-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/nails-azaliya-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lam" data-full="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-liliya-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-liliya-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-7.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-7.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="nails" data-full="https://khousainova-studio.ru/images/portfolio/nails-azaliya-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/nails-azaliya-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lashes" data-full="https://khousainova-studio.ru/images/portfolio/lashes-oksana-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-oksana-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="brows" data-full="https://khousainova-studio.ru/images/portfolio/brows-aliya-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/brows-aliya-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-5.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-5.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-karina-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-karina-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/hair-alina-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/hair-alina-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="nails" data-full="https://khousainova-studio.ru/images/portfolio/nails-aliya-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/nails-aliya-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lashes" data-full="https://khousainova-studio.ru/images/portfolio/lashes-oksana-4.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-oksana-4.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-5.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-5.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-liliya-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-liliya-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="nails" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-azaliya-french.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-azaliya-french.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lam" data-full="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="brows" data-full="https://khousainova-studio.ru/images/portfolio/brows-aliya-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/brows-aliya-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-7.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-7.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-4.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-4.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-karina-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-karina-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lashes" data-full="https://khousainova-studio.ru/images/portfolio/lashes-oksana-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-oksana-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-3.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-karina-4.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-karina-4.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="lam" data-full="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/lashes-ralina-lamination-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-4.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-4.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-6.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-6.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-8.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-8.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/hair-alina-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/hair-alina-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="hair" data-full="https://khousainova-studio.ru/images/portfolio/portfolio-albina-6.jpg"><img src="https://khousainova-studio.ru/images/portfolio/portfolio-albina-6.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="makeup" data-full="https://khousainova-studio.ru/images/portfolio/makeup-liliya-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/makeup-liliya-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="epil" data-full="https://khousainova-studio.ru/images/portfolio/epilation-1.jpg"><img src="https://khousainova-studio.ru/images/portfolio/epilation-1.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="epil" data-full="https://khousainova-studio.ru/images/portfolio/epilation-2.jpg"><img src="https://khousainova-studio.ru/images/portfolio/epilation-2.jpg" alt="" loading="lazy" decoding="async"></button><button class="it" data-c="epil" data-full="https://khousainova-studio.ru/images/portfolio/epilation-3.jpg"><img src="https://khousainova-studio.ru/images/portfolio/epilation-3.jpg" alt="" loading="lazy" decoding="async"></button></div></section>
 
-<section style="background:rgba(234,223,209,.5)"><div class="q rv"><div class="stars">★★★★★</div><p>«Маникюр получился нежным и аккуратным, помогла определиться с цветом и дизайном — атмосфера в студии тоже приятная.»</p><span>Отзыв клиентки · 64 отзыва на Яндекс.Картах</span></div></section>
+<section class="fd" id="about"><div class="pic"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/hero-alina.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div>
+<div class="tx"><div class="tag rv">О студии</div><h2 class="rv d1">Алина <em>Хусаинова</em></h2><p class="rv d2">Студия красоты Алины Хусаиновой работает в Казани с 2023 года: ногти, волосы, макияж, перманент, брови, ресницы и эпиляция — под одной крышей, в руках одной команды мастеров.</p><p class="rv d3">Каждая программа ухода собирается под тип ваших волос, кожи и ногтей — без шаблонов и «как у всех». Мы работаем с профессиональной косметикой Insight Professional, Keune, Dr’Sorbie и Hair Company.</p></div></section>
 
-<section><div class="tag rv">Внутри студии</div><h2 class="rv">Атмосфера</h2>
-<div class="gal rv"><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-interior-arch.jpg" alt=""><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-mirror-station.jpg" alt=""><img class="w" src="https://khousainova-studio.ru/images/portfolio/atmosphere-nails-studio.jpg" alt=""><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-hair-process.jpg" alt=""><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-brows-process.jpg" alt=""><img class="w" src="https://khousainova-studio.ru/images/portfolio/atmosphere-pmu-process.jpg" alt=""></div></section>
+<section class="tm" id="team"><div class="tag rv">Команда</div><h2 class="rv d1">Люди, создающие <em>красоту.</em></h2><div class="tg"><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-2.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Алина</h3><span class="tag rv">Колорист</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-5.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Альбина</h3><span class="tag rv">Парикмахер · колорист</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-3.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Алия</h3><span class="tag rv">Ногтевой сервис</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-8.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Азалия</h3><span class="tag rv">Ногтевой сервис</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-karina.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Карина</h3><span class="tag rv">Перманентный макияж</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-liliya.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Лилия</h3><span class="tag rv">Визажист</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-6.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Оксана</h3><span class="tag rv">Наращивание ресниц</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/team-4.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Алия</h3><span class="tag rv">Бровист</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/brows-ralina-master.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Ралина</h3><span class="tag rv">Ламинирование ресниц</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div><div><div class="mk "><div class="cp"><div class="pw"><img src="https://khousainova-studio.ru/images/portfolio/epilation-maria-master.jpg" alt="" loading="lazy" decoding="async"></div></div></div><h3 class="rv">Мария</h3><span class="tag rv">Электроэпиляция</span><a class="lnk rv" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться →</a></div></div></section>
 
-<section class="contact"><div><div class="tag">Контакты</div><h2>Будем рады вас <em>видеть</em></h2>
-<div class="ln"><span>Адрес</span><b style="font-weight:400">Казань, ул. Комиссара Габишева, 16А</b></div><div class="ln"><span>Телефон</span><b style="font-weight:400">+7 (917) 257-77-17</b></div><div class="ln"><span>Часы</span><b style="font-weight:400">Ежедневно, до 21:00</b></div><div class="ln"><span>Связь</span><b style="font-weight:400">WhatsApp · Telegram</b></div>
-<a class="pill fill" style="display:inline-block;margin-top:30px">Записаться онлайн</a></div><div class="map">ЗДЕСЬ БУДЕТ КАРТА</div></section>
-<footer>КОНЦЕПТ САЙТА · ФОТО И ДАННЫЕ С ДЕЙСТВУЮЩЕГО САЙТА СТУДИИ</footer>
-<a class="pill fill fab">Записаться онлайн</a>
-<div class="dm" style="position:fixed;right:12px;bottom:12px;z-index:60;font:700 11px/1 M,sans-serif;letter-spacing:.18em;color:#2e262488;border:1px solid #2e262433;border-radius:99px;padding:7px 12px;background:#f8f3eecc;pointer-events:none">ДЕМО · DANIS</div>
+<section class="at" id="atmo"><div class="tag rv">Атмосфера</div><h2 class="rv d1">Пространство <em>для себя.</em></h2><div class="ag"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-interior-arch.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-hair-process.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-mirror-station.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-nails-studio.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-brows-process.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-pmu-process.jpg" alt="" loading="lazy" decoding="async"></div></div></div></div><div class="rsn"><div class="rv"><span class="tag">01</span><b>Индивидуальный подход</b><p>Каждая программа ухода собирается под тип волос, кожи и ногтей — без шаблонов.</p></div><div class="rv"><span class="tag">02</span><b>Стерильность и безопасность</b><p>Одноразовые расходники и профессиональная стерилизация инструментов на каждой процедуре.</p></div><div class="rv"><span class="tag">03</span><b>Удобное расположение</b><p>Студия в шаговой доступности от метро, с удобной парковкой у входа.</p></div><div class="rv"><span class="tag">04</span><b>Семь дней в неделю</b><p>Записаться можно в любой день, включая выходные, — под ваш график.</p></div></div></section>
+
+<section class="rvs" id="reviews"><div class="tag rv">Отзывы</div><h2 class="rv d1">Красота, которой <em>доверяют.</em></h2><p class="rt rv">5.0 · 64 отзыва на Яндекс.Картах · «Лучшее место 2026»</p><div class="rg"><blockquote class="rv"><p>Мастер Альбина сделала стрижку каскад — результат превзошёл все ожидания, волосы выглядят объёмными и ухоженными.</p><cite>Диана Чумарина · 18 июля</cite></blockquote><blockquote class="rv"><p>Мастер Алина сделала однотонное окрашивание и красивые локоны — понравился профессиональный уход за волосами и атмосфера студии.</p><cite>Татьяна А. · 28 мая</cite></blockquote><blockquote class="rv"><p>Мастер Алия сделала ламинирование и окрашивание бровей — результат очень порадовал, знакомые сразу заметили и оценили.</p><cite>Эльмира М. · 1 октября</cite></blockquote><blockquote class="rv"><p>Маникюр у мастера Азалии получился нежным и аккуратным, помогла определиться с цветом и дизайном — атмосфера в студии тоже приятная.</p><cite>Анна Б. · 22 марта</cite></blockquote><blockquote class="rv"><p>Наращивание ресниц 2D «лисичка» у мастера Алины держится до полутора месяцев, без раздражения — результат стабильно радует.</p><cite>Луиза Галеева · 4 апреля</cite></blockquote><blockquote class="rv"><p>Перманентный макияж губ выполнили аккуратно, с индивидуальным подбором оттенка — форма и цвет получились именно такими, как хотелось.</p><cite>Rina Rostov · 4 марта</cite></blockquote></div></section>
+
+<section class="fn" id="finale"><h2 class="rv">Подарите себе <em>момент красоты.</em></h2><p class="s rv d1">Время, которое принадлежит только вам.</p><a class="btn solid rv d2" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Выбрать процедуру и записаться</a></section>
+<div class="ctg" id="contact"><div class="rv"><span>Адрес</span><b>г. Казань, ул. Комиссара Габишева, 16А, этаж 1</b><a class="lnk" href="https://yandex.ru/maps/org/studiya_krasoty_aliny_khusainovoy/186644223185/?ll=49.230785%2C55.743036&z=16" target="_blank" rel="noopener">Проложить маршрут →</a></div><div class="rv"><span>Телефон</span><b>+7 (917) 257-77-17</b><a class="lnk" href="https://khousainova-studio.ru/#contact" target="_blank" rel="noopener">Контакты →</a></div><div class="rv"><span>Режим работы</span><b>Ежедневно, до 21:00</b></div><div class="rv"><span>WhatsApp</span><b>Написать в WhatsApp</b><a class="lnk" href="https://khousainova-studio.ru/#contact" target="_blank" rel="noopener">Открыть →</a></div><div class="rv"><span>Telegram</span><b>@my_beauty_salon</b><a class="lnk" href="https://t.me/my_beauty_salon" target="_blank" rel="noopener">Открыть →</a></div></div>
+</main>
+<footer>ДЕМО-КОНЦЕПТ · ФОТО И ДАННЫЕ С ДЕЙСТВУЮЩЕГО САЙТА СТУДИИ</footer>
+<a class="fab" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Записаться</a>
+<div class="dm">ДЕМО · DANIS</div>
+<div id="lb" role="dialog" aria-modal="true"><img alt=""><button class="x" aria-label="Закрыть">×</button><button class="p" aria-label="Назад">‹</button><button class="n" aria-label="Вперёд">›</button></div>
 
 <script src="js/hair.js"></script>
 <script type="module" src="js/tryon.js"></script>
 <script src="js/silk.js"></script>
 <script>
 (function(){
-  var $=function(s){return document.querySelector(s)}, H=HairHead, S=Math.min(window.devicePixelRatio||1,1.5);
-  function ease(t){return t<0?0:t>1?1:t*t*(3-2*t)}
-  /* --- услуги: у каждой своё «колесо» с настоящими работами студии (листается влево-вправо) --- */
-  function cl(x,a,b){return Math.max(a,Math.min(b,x))}
-  var IMG='https://khousainova-studio.ru/images/portfolio/';
-  var PH=[['portfolio-albina-1','portfolio-albina-2','portfolio-albina-3','portfolio-albina-4','portfolio-albina-5','portfolio-albina-7','portfolio-albina-8'],
-          ['portfolio-alina-airtouch-1','portfolio-alina-airtouch-2','portfolio-alina-airtouch-3','portfolio-alina-airtouch-4','portfolio-alina-airtouch-5','portfolio-alina-airtouch-6','portfolio-alina-airtouch-7','hair-alina-1'],
-          ['nails-aliya-1','nails-aliya-2','nails-azaliya-1','nails-azaliya-2','portfolio-azaliya-french'],
-          ['brows-aliya-1','brows-aliya-2','brows-aliya-3'],
-          ['lashes-oksana-1','lashes-oksana-2','lashes-oksana-3','lashes-oksana-4','lashes-ralina-lamination-1','lashes-ralina-lamination-2','lashes-ralina-lamination-3'],
-          ['makeup-liliya-4','makeup-karina-5','makeup-liliya-3','makeup-karina-3','makeup-liliya-1','makeup-karina-2','makeup-karina-4','makeup-liliya-2'],
-          ['epilation-3','epilation-1','epilation-2']];
-  var STEPS=[
-    {t:'Стрижки',x:'Стрижки, завивка и уход за волосами.',m:[['team-5','Альбина','Парикмахер · колорист']]},
-    {t:'Окрашивание',x:'Окрашивание, Airtouch и кератин: смотрите, как меняется цвет.',m:[['team-2','Алина','Колорист']]},
-    {t:'Ногти',x:'Маникюр, педикюр, наращивание и дизайн ногтей.',m:[['team-3','Алия','Ногтевой сервис'],['team-8','Азалия','Ногтевой сервис']]},
-    {t:'Брови',x:'Коррекция формы, окрашивание и долговременная укладка.',m:[['team-4','Алия','Бровист']]},
-    {t:'Ресницы',x:'Классика, объём 1.5D–4D, мокрый эффект и ламинирование.',m:[['team-6','Оксана','Наращивание ресниц']]},
-    {t:'Макияж и перманент',x:'Дневной и вечерний макияж, перманент губ и бровей.',m:[['team-karina','Карина','Перманентный макияж'],['team-liliya','Лилия','Визажист']]},
-    {t:'Эпиляция',x:'Восковая и электроэпиляция для гладкой кожи.',m:[['team-7','Мария','Электроэпиляция']]}];
-  function wheel(root,list){
-    var st=root.querySelector('.st'), dt=root.querySelector('.dt'), N=list.length, circ=N>=4, pos=0, target=0, raf=0, drag=null, items=[], dots=[], lastWheel=0, hint=root.querySelector('.hint');
-    list.forEach(function(n){var it=document.createElement('div');it.className='it';var im=document.createElement('img');im.src=IMG+n+'.jpg';im.alt='';im.draggable=false;im.loading='lazy';im.decoding='async';it.appendChild(im);st.appendChild(it);items.push(it);var d=document.createElement('i');dt.appendChild(d);dots.push(d)});
-    function cw(){return Math.min(root.clientWidth*.52,330)}
-    function layout(){
-      var w=cw(), gap=w*.64;
-      items.forEach(function(it,i){
-        var d=i-pos; if(circ){d=((d%N)+N)%N; if(d>N/2)d-=N}
-        var a=Math.abs(d), x=(d<0?-1:1)*(Math.min(a,1)*gap+Math.max(0,a-1)*gap*.5), ry=cl(-d*40,-64,64), z=-Math.min(a,3)*150, sc=1-Math.min(a,3)*.07, op=cl(1-Math.max(0,a-2)*.9,0,1);
-        it.style.width=w+'px'; it.style.transform='translate(-50%,-50%) translateX('+x+'px) translateZ('+z+'px) rotateY('+ry+'deg) scale('+sc+')';
-        it.style.opacity=op; it.style.zIndex=100-Math.round(a*10); it.style.pointerEvents=op<.2?'none':'auto'; it.classList.toggle('c',a<.5);
-      });
-      var c=((Math.round(pos)%N)+N)%N; dots.forEach(function(d,i){d.classList.toggle('on',i===c)});
-    }
-    function tick(){pos+=(target-pos)*.16; if(Math.abs(target-pos)<.002){pos=target;raf=0} layout(); if(raf)raf=requestAnimationFrame(tick)}
-    function go(t){target=circ?t:cl(t,0,N-1); if(!raf)raf=requestAnimationFrame(tick); if(hint){hint.style.opacity=0}}
-    root.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return; drag={x:e.clientX,pos:pos,t:performance.now(),moved:0}; target=pos; root.setPointerCapture(e.pointerId); root.classList.add('dg')});
-    root.addEventListener('pointermove',function(e){if(!drag)return; var dx=e.clientX-drag.x; drag.moved=Math.max(drag.moved,Math.abs(dx)); pos=drag.pos-dx/(cw()*.7); if(!circ)pos=cl(pos,-.35,N-.65); target=pos; drag.v=(drag.vx=(e.clientX-(drag.lx||e.clientX)))/1; drag.lx=e.clientX; layout()});
-    function end(){if(!drag)return; var v=drag.vx||0; drag=null; root.classList.remove('dg'); go(Math.round(pos-v/(cw()*.14))); }
-    root.addEventListener('pointerup',end); root.addEventListener('pointercancel',end);
-    root.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>4){e.preventDefault(); var t=performance.now(); if(t-lastWheel>320){lastWheel=t; go(Math.round(target)+(e.deltaX>0?1:-1))}}},{passive:false});
-    root.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(Math.round(target)+1)}else if(e.key==='ArrowLeft'){go(Math.round(target)-1)}});
-    root.querySelector('.pv').onclick=function(){go(Math.round(target)-1)}; root.querySelector('.nx').onclick=function(){go(Math.round(target)+1)};
-    dots.forEach(function(d,i){d.onclick=function(){go(circ?Math.round(target)+((i-Math.round(target))%N+N)%N:i)}});
-    addEventListener('resize',layout); layout();
-  }
-  var svc=$('#svc');
-  STEPS.forEach(function(s,i){
-    var b=document.createElement('div'); b.className='svb rv';
-    b.innerHTML='<div class="svt"><div class="tag">Услуга '+(i+1)+' из '+STEPS.length+'</div><h3>'+s.t+'</h3><p>'+s.x+'</p><div class="mmx">'+s.m.map(function(m){return '<div class="mx"><div class="ph"><img src="'+IMG+m[0]+'.jpg" alt=""></div><div><b>'+m[1]+'</b><span>'+m[2]+'</span><a>Записаться →</a></div></div>'}).join('')+'</div></div>'
-      +'<div class="cf" tabindex="0" aria-label="Работы мастеров, листайте влево и вправо"><div class="st"></div><button class="pv" type="button" aria-label="Назад">‹</button><button class="nx" type="button" aria-label="Вперёд">›</button><div class="dt"></div><div class="hint">Листайте →</div></div>';
-    svc.appendChild(b); wheel(b.querySelector('.cf'),PH[i]);
-  });
-  addEventListener('scroll',function(){$('#hd').classList.toggle('solid',scrollY>40)},{passive:true});
-  /* --- подбор оттенка --- */
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))}, H=HairHead, S=Math.min(window.devicePixelRatio||1,1.5);
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* --- подбор оттенка --- */
   var PRE=[['Чёрный',9,.17,0,0],['Шоколад',18,.20,0,0],['Каштан',27,.26,0,0],['Тёмно-русый',38,.15,0,0],['Русый',50,.13,0,0],['Бордо',20,.84,0,0],['Медный',40,.52,0,0],
            ['Рыжий',46,.62,0,0],['Карамель',52,.30,0,0],['Золотистый блонд',70,.30,0,0],['Пепельный блонд',76,.02,0,0],['Платина',88,0,0,0],['Розовое золото',68,1,.1,0],['Airtouch',36,.26,.9,1]];
   var head2=new H.Head($('#hair2'),S,'bv'), chips=$('#chips'), q={L:36,W:.26,O:.9,R:1}, drawn=false;
@@ -328,9 +278,32 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   [sL,sW,sO].forEach(function(e){e.oninput=function(){q.L=+sL.value;q.W=sW.value/100;q.O=sO.value/100;draw()}}); cR.onchange=function(){q.R=cR.checked?1:0;draw()};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});$('#panePhoto').hidden=b.dataset.m!=='photo'}});
   sync(); draw(); window.pickState=function(n){var c=PRE.filter(function(x){return x[0]===n})[0];q={L:c[1],W:c[2],O:c[3],R:c[4]};sync();draw()};
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.12});
-  [].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
-  new IntersectionObserver(function(es){var f=document.querySelector('.fab');if(f)f.style.opacity=es[0].isIntersecting?0:1},{threshold:.15}).observe($('#pick'));
+
+  /* появление: тексты и маски фото */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv,.mk').forEach(function(e){io.observe(e)});
+  /* шапка, лёгкий параллакс фото */
+  var par=$$('[data-par]');
+  function tick(){
+    $('#hd').classList.toggle('solid',scrollY>40);
+    if(calm)return; var vh=innerHeight;
+    par.forEach(function(p){var r=p.parentNode.getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50)return; var k=((r.top+r.height/2)-vh/2)/vh; p.style.transform='translate3d(0,'+(k*-5)+'%,0)'});
+  }
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+  /* меню на телефоне */
+  $('#bg').onclick=function(){document.body.classList.toggle('mn')};
+  $$('#hd nav a').forEach(function(a){a.onclick=function(){document.body.classList.remove('mn')}});
+  /* портфолио: фильтр и просмотр во весь размер */
+  var its=$$('.gl .it'), cur=0, vis=[], lb=$('#lb'), lim=lb.querySelector('img');
+  $$('.flt button').forEach(function(b){b.onclick=function(){$$('.flt button').forEach(function(x){x.classList.toggle('on',x===b)}); its.forEach(function(i){i.classList.toggle('hide',b.dataset.c!=='all'&&i.dataset.c!==b.dataset.c)})}});
+  function show(n){vis=its.filter(function(i){return !i.classList.contains('hide')}); cur=(n+vis.length)%vis.length; lim.src=vis[cur].dataset.full; lb.classList.add('on'); document.body.style.overflow='hidden'}
+  function hide(){lb.classList.remove('on'); document.body.style.overflow=''; lim.removeAttribute('src')}
+  its.forEach(function(i){i.onclick=function(){vis=its.filter(function(x){return !x.classList.contains('hide')}); show(vis.indexOf(i))}});
+  lb.querySelector('.x').onclick=hide; lb.querySelector('.p').onclick=function(){show(cur-1)}; lb.querySelector('.n').onclick=function(){show(cur+1)};
+  lb.onclick=function(e){if(e.target===lb)hide()};
+  addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return; if(e.key==='Escape')hide(); else if(e.key==='ArrowRight')show(cur+1); else if(e.key==='ArrowLeft')show(cur-1)});
+  /* кнопка записи на телефоне прячется у финального блока */
+  new IntersectionObserver(function(es){var f=$('.fab');if(f)f.style.opacity=es[0].isIntersecting?0:1},{threshold:.2}).observe($('#finale'));
   window.ready=1;
 })();
 </script>
