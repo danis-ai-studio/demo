@@ -11,7 +11,8 @@
 :root{--bg:#f8f3ee;--blush:#efdcd5;--sand:#eadfd1;--rose:#d9aea5;--mocha:#7d6559;--ink:#2e2624;--mut:#8b7d74;--line:#e4d8cd}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:300 16px/1.7 M,sans-serif;overflow-x:hidden}
+html{background:#f6efe2}
+body{background:transparent;color:var(--ink);font:300 16px/1.7 M,sans-serif;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .serif{font-family:S,Georgia,serif}
 header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;transition:background .4s}
@@ -85,7 +86,7 @@ h2{font:400 clamp(38px,4.8vw,70px)/1.02 S;letter-spacing:-.015em;margin:16px 0 5
 .stars{color:var(--rose);letter-spacing:.4em;font-size:18px;margin-bottom:20px}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:16px}
 .gal img{width:100%;height:100%;object-fit:cover;border-radius:120px 120px 14px 14px;filter:saturate(.85)}.gal .w{grid-column:span 2;border-radius:14px}
-.contact{background:var(--blush);display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-radius:0}
+.contact{background:rgba(239,220,213,.58);display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-radius:0}
 .contact .ln{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid #d9c3bb}.contact .ln span{color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .map{border-radius:200px 200px 0 0;background:linear-gradient(35deg,transparent 45%,#fff8 45% 47%,transparent 47%),linear-gradient(-55deg,transparent 60%,#fff8 60% 62%,transparent 62%),#f3e6df;min-height:320px;display:grid;place-items:center;color:var(--mut);font-size:12px;letter-spacing:.2em}
 footer{text-align:center;padding:30px 20px 100px;color:var(--mut);font-size:12px;letter-spacing:.12em}
@@ -102,7 +103,7 @@ footer{text-align:center;padding:30px 20px 100px;color:var(--mut);font-size:12px
  .fab{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:40;justify-content:center}
 }
 
-.pick{background:linear-gradient(120deg,#f4e6df,#f8f3ee);padding:110px 6vw}
+.pick{background:linear-gradient(120deg,rgba(244,230,223,.42),rgba(248,243,238,.16));padding:110px 6vw}
 .pk{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:center}
 .pkv{display:grid;place-items:center;position:relative}
 .pkv canvas{height:min(78vh,720px);width:auto;aspect-ratio:600/760;filter:drop-shadow(0 34px 34px rgba(90,60,46,.2))}
@@ -186,7 +187,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @keyframes nudge{50%{transform:translateX(calc(-50% + 8px))}}
 @media(max-width:860px){.svc{padding:30px 18px 40px}.svb,.svb:nth-child(even){grid-template-columns:1fr;gap:18px;padding:40px 0}.svb:nth-child(even) .svt{order:0}.svt h3{font-size:44px}.cf{height:min(430px,112vw)}.cf .pv,.cf .nx{width:40px;height:40px}}
 @media(max-width:860px){.dm{bottom:76px!important}}
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.blob,.hero>.blob{display:none!important}
 </style></head><body>
+<canvas id="silk" aria-hidden="true"></canvas>
 <header id="hd"><a class="logo"><div class="mono">AX</div><span>Студия красоты<br>Алины Хусаиновой</span></a>
 <nav><a>Услуги</a><a>Цвет</a><a>Мастера</a><a>Отзывы</a><a>Контакты</a></nav>
 <div class="right"><div class="lang"><b>RU</b><i>/</i><a href="tt/">TT</a><i>/</i><a href="en/">EN</a></div><a class="pill">Записаться</a></div></header>
@@ -231,7 +235,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 </div></div></section>
 
 
-<section style="background:var(--sand)"><div class="q rv"><div class="stars">★★★★★</div><p>«Маникюр получился нежным и аккуратным, помогла определиться с цветом и дизайном — атмосфера в студии тоже приятная.»</p><span>Отзыв клиентки · 64 отзыва на Яндекс.Картах</span></div></section>
+<section style="background:rgba(234,223,209,.5)"><div class="q rv"><div class="stars">★★★★★</div><p>«Маникюр получился нежным и аккуратным, помогла определиться с цветом и дизайном — атмосфера в студии тоже приятная.»</p><span>Отзыв клиентки · 64 отзыва на Яндекс.Картах</span></div></section>
 
 <section><div class="tag rv">Внутри студии</div><h2 class="rv">Атмосфера</h2>
 <div class="gal rv"><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-interior-arch.jpg" alt=""><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-mirror-station.jpg" alt=""><img class="w" src="https://khousainova-studio.ru/images/portfolio/atmosphere-nails-studio.jpg" alt=""><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-hair-process.jpg" alt=""><img src="https://khousainova-studio.ru/images/portfolio/atmosphere-brows-process.jpg" alt=""><img class="w" src="https://khousainova-studio.ru/images/portfolio/atmosphere-pmu-process.jpg" alt=""></div></section>
@@ -245,6 +249,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <script src="js/hair.js"></script>
 <script type="module" src="js/tryon.js"></script>
+<script src="js/silk.js"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)}, H=HairHead, S=Math.min(window.devicePixelRatio||1,1.5);
