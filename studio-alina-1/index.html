@@ -155,10 +155,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  .ss-left{height:100%;padding-top:14px}.ss-it h3{font-size:42px;margin:6px 0 10px}.ss-it p{font-size:14.5px}.mmx{margin-top:14px;gap:8px}.mx .ph{width:60px;height:76px;border-radius:30px 30px 8px 8px}.mx b{font-size:22px}
  .ss-dots{display:none}.ss-num{margin-bottom:4px}.mx a{display:none}
 }
+
+#auto{position:absolute;right:6vw;bottom:52px;z-index:5;border:1px solid var(--ink);border-radius:99px;background:#fffc;color:var(--ink);font:400 12px M,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 20px;cursor:pointer;transition:.3s}
+#auto.on{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){#auto{right:14px;bottom:20px;padding:9px 14px;font-size:11px}}
 </style></head><body>
 <header id="hd"><a class="logo"><div class="mono">AX</div><span>Студия красоты<br>Алины Хусаиновой</span></a>
 <nav><a>Услуги</a><a>Цвет</a><a>Мастера</a><a>Отзывы</a><a>Контакты</a></nav>
-<div class="right"><div class="lang"><b>RU</b><i>/</i>TT<i>/</i>EN</div><a class="pill">Записаться</a></div></header>
+<div class="right"><div class="lang"><b>RU</b><i>/</i><a href="tt/">TT</a><i>/</i><a href="en/">EN</a></div><a class="pill">Записаться</a></div></header>
 
 <div class="hero">
  <div class="blob b1"></div><div class="blob b2"></div>
@@ -181,6 +185,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="ss-left"><div class="ss-num" id="ssn">01</div><div class="ss-items" id="ssi"></div><div class="ss-dots" id="ssd"></div></div>
   <div class="ss-art"><div class="ss-box"><svg id="sc" viewBox="0 0 600 760" aria-label="Сценка услуги, меняется при прокрутке"></svg><canvas id="hairS"></canvas></div></div>
   <div class="ss-progress"><b id="ssp"></b></div>
+  <button id="auto" type="button" data-play="▶ Автопрокрутка" data-pause="⏸ Остановить">▶ Автопрокрутка</button>
 </div></div>
 
 
@@ -389,6 +394,31 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   [].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
   new IntersectionObserver(function(es){var f=document.querySelector('.fab');if(f)f.style.opacity=es[0].isIntersecting?0:1},{threshold:.15}).observe($('#pick'));
   window.ready=1;
+})();
+</script>
+<script>
+/* автопрокрутка услуг: сама плавно идёт от серии к серии, любое касание, колесо или клавиша останавливает; кнопка возобновляет */
+(function(){
+  var ss=document.getElementById('ss'), btn=document.getElementById('auto'); if(!ss||!btn) return;
+  var N=7, on=false, raf=0, tm=0, started=false, last=scrollY, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function geo(){return {top:ss.offsetTop,range:ss.offsetHeight-innerHeight}}
+  function ycen(k){var g=geo();return g.top+g.range*((k+.5)/N)}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function label(){btn.textContent=on?btn.dataset.pause:btn.dataset.play;btn.classList.toggle('on',on)}
+  function stop(){on=false;cancelAnimationFrame(raf);clearTimeout(tm);label()}
+  function glide(to,ms,done){var from=scrollY,t0=performance.now();(function f(now){if(!on)return;var t=Math.min(1,(now-t0)/ms);scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});if(t<1)raf=requestAnimationFrame(f);else done()})(t0)}
+  function step(k){
+    if(!on)return;
+    var g=geo(),to=k<N?ycen(k):g.top+g.range+innerHeight*.7;
+    glide(to,Math.min(2600,Math.max(900,Math.abs(to-scrollY)*1.1)),function(){ if(k>=N){stop();return} tm=setTimeout(function(){step(k+1)},2500) });
+  }
+  function play(){var g=geo(),p=(scrollY-g.top)/g.range,k=Math.max(0,Math.min(N-1,Math.round(p*N-.5)));on=true;label();step(k)}
+  btn.addEventListener('click',function(e){e.stopPropagation();on?stop():play()});
+  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){if(on)stop()},{passive:true})});
+  addEventListener('mousedown',function(e){if(on&&e.target!==btn)stop()});
+  addEventListener('scroll',function(){
+    if(!on&&!started&&!reduce&&scrollY>last){var r=ss.getBoundingClientRect(); if(r.top<innerHeight*.45&&r.top>-innerHeight*.5){started=true;play()}}
+    if(!on)last=scrollY},{passive:true});
 })();
 </script>
 </body></html>
