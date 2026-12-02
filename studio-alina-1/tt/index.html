@@ -159,6 +159,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #auto{position:absolute;right:6vw;bottom:52px;z-index:5;border:1px solid var(--ink);border-radius:99px;background:#fffc;color:var(--ink);font:400 12px M,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 20px;cursor:pointer;transition:.3s}
 #auto.on{background:var(--ink);color:var(--bg)}
 @media(max-width:860px){#auto{right:14px;bottom:20px;padding:9px 14px;font-size:11px}}
+#photoC{aspect-ratio:auto;width:auto;height:auto;max-width:100%;max-height:min(78vh,720px);border-radius:24px;box-shadow:0 34px 34px -20px rgba(90,60,46,.3)}
+.drop{margin-bottom:22px}
 </style></head><body>
 <header id="hd"><a class="logo"><div class="mono">AX</div><span>Гүзәллек студиясе<br>Алина Хусаинова</span></a>
 <nav><a>Хезмәтләр</a><a>Төс</a><a>Осталар</a><a>Бәяләмәләр</a><a>Элемтә</a></nav>
@@ -190,9 +192,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 
 <section class="pick" id="pick"><div class="tag rv">Төс сынау</div><h2 class="rv">Үзегезгә <em>төсмер сайлагыз</em></h2>
-<div class="pk"><div class="pkv"><canvas id="hair2"></canvas></div>
+<div class="pk"><div class="pkv"><canvas id="hair2"></canvas><canvas id="photoC" style="display:none"></canvas></div>
 <div class="ctl">
  <div class="tabs"><button class="on" data-m="demo">Үрнәктә</button><button data-m="photo">Минем фотода</button></div>
+ <div id="panePhoto" hidden>
+  <div class="drop"><b>Үз фотоегызны йөкләгез</b>Төсмер сезнең чәчегезгә кулланылачак. Фото сезнең җайланмада эшкәртелә һәм беркая да җибәрелми.<br><br><label class="pill fill" style="display:inline-block;cursor:pointer">Фото сайлау<input type="file" id="ph" accept="image/*" hidden></label></div>
+  <div class="priv" id="phNote">Яхшы яктылыкта, чәч ачык күренгән портрет иң яхшы туры килә.</div>
+ </div>
  <div id="paneDemo">
   <div class="chips" id="chips"></div>
   <label>Ачыклык <span id="vL"></span></label><input type="range" id="sL" min="4" max="92" value="30">
@@ -201,10 +207,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <label class="chk"><input type="checkbox" id="cR"> Кара тамырлар</label>
   <div class="res"><i id="sw"></i><div><span>Сезнең төсмер</span><b id="nm">—</b></div></div>
   <a class="pill fill">Шушы төсмергә язылу</a>
- </div>
- <div id="panePhoto" hidden>
-  <div class="drop"><b>Үз фотоегызны йөкләгез</b>Төсмер сезнең чәчегезгә кулланылачак. Фото сезнең җайланмада эшкәртелә һәм беркая да җибәрелми.<br><br><a class="pill fill" style="display:inline-block">Фото сайлау</a></div>
-  <div class="priv">Монда чәчне танып белү өстәрбез. Хәзергә үрнәк күрсәтелә.</div>
  </div>
 </div></div></section>
 
@@ -222,6 +224,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <div style="position:fixed;right:12px;bottom:12px;z-index:60;font:700 11px/1 M,sans-serif;letter-spacing:.18em;color:#2e262488;border:1px solid #2e262433;border-radius:99px;padding:7px 12px;background:#f8f3eecc;pointer-events:none">ДЕМО · DANIS</div>
 
 <script src="../js/hair.js"></script>
+<script type="module" src="../js/tryon.js"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)}, H=HairHead, S=Math.min(window.devicePixelRatio||1,1.5);
@@ -382,13 +385,13 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   }
   function name(){var best=0,bd=1e9;PRE.forEach(function(c,i){var d=Math.pow((c[1]-q.L)/40,2)+Math.pow((c[2]-q.W)*1.6,2)+(c[3]?Math.pow(c[3]-q.O,2)*.6:Math.pow(q.O,2)*.6);if(d<bd){bd=d;best=i}});return PRE[best][0]}
   function draw(){
-    var p=H.pal(q.L,q.W,q.O,q.R?1:0); head2.render(p,null,null,.55); tracks();
+    var p=H.pal(q.L,q.W,q.O,q.R?1:0); head2.render(p,null,null,.55); tracks(); window.__lastP=p; if(window.TryOn)TryOn.update(p);
     var nm=name(); $('#nm').textContent=nm+(q.O>.15?' · омбре':'')+(q.R?' · кара тамырлар':''); $('#sw').style.background=q.O>.15?'linear-gradient(160deg,rgb('+p.root+'),rgb('+p.base+') 45%,rgb('+p.tip+'))':'rgb('+p.base+')';
     $('#vL').textContent=q.L<30?'куе':q.L<55?'уртача':q.L<78?'ачык':'бик ачык'; $('#vW').textContent=q.W<.1?'көл төсендә':q.W<.25?'нейтраль':q.W<.45?'алтынсу':q.W<.62?'бакыр төсендә':q.W<.78?'кызыл-сары':q.W<.92?'бордо':'алсу'; $('#vO').textContent=q.O<.05?'юк':Math.round(q.O*100)+'%';
     [].forEach.call(chips.children,function(c,i){c.classList.toggle('on',PRE[i][0]===nm&&(PRE[i][3]>0)===(q.O>.15))});
   }
   [sL,sW,sO].forEach(function(e){e.oninput=function(){q.L=+sL.value;q.W=sW.value/100;q.O=sO.value/100;draw()}}); cR.onchange=function(){q.R=cR.checked?1:0;draw()};
-  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});$('#paneDemo').hidden=b.dataset.m!=='demo';$('#panePhoto').hidden=b.dataset.m!=='photo'}});
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});$('#panePhoto').hidden=b.dataset.m!=='photo'}});
   sync(); draw(); window.pickState=function(n){var c=PRE.filter(function(x){return x[0]===n})[0];q={L:c[1],W:c[2],O:c[3],R:c[4]};sync();draw()};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}})},{threshold:.12});
   [].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});

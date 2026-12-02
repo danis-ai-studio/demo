@@ -208,5 +208,5 @@
       m.seq.forEach(function (e) { ctx.drawImage(e === 'B' ? m.body : outs[e].c, 0, 0); });
     };
   }
-  window.HairHead = { Head: Head, pal: pal, warm: warm, hsl: hsl, build: build };
+  window.HairHead = { Head: Head, pal: pal, warm: warm, hsl: hsl, build: build, lut: lut };
 })();
