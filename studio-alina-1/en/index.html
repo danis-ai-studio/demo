@@ -46,9 +46,12 @@ body.mn #bg:before{top:20px;transform:rotate(45deg)}body.mn #bg:after{top:20px;t
 .hero .sub{max-width:430px;font-size:18px;color:var(--cocoa);margin-bottom:46px}
 .hero .ctas{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
 .hero .pic{position:relative;aspect-ratio:4/5.2;max-height:78vh;justify-self:end;width:100%;max-width:520px}
-.hero .pic:before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--cash);z-index:-1}
+.hero .pic:before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--cash);z-index:-1}.hero .pic.vid:before{inset:-14px 14px 14px -14px}
 .hero .pic .mk,.fd .pic .mk{position:absolute;inset:0}.fd .pic{position:relative}
 .hero{position:relative}.hv{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.hv video{width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero .pic.vid{aspect-ratio:9/16;width:auto;height:min(76vh,720px);max-width:100%}.pic.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--champ)}
+.pic.vid #snd{position:absolute;right:14px;bottom:14px;background:rgba(247,244,239,.88);border:1px solid var(--esp);padding:11px 16px;font:400 10px/1 M;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:.4s}.pic.vid #snd:hover,.pic.vid #snd.on{background:var(--esp);color:var(--ivory)}
+.pic.vid .cap{position:absolute;left:0;bottom:-34px;font:400 10px M;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe)}
 .scr{position:absolute;left:6vw;bottom:34px;font:400 10px M;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe);display:flex;align-items:center;gap:14px}
 .scr:after{content:"";width:60px;height:1px;background:var(--taupe);transform-origin:left;animation:ln 3s var(--mask) infinite}
 @keyframes ln{0%{transform:scaleX(0)}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
@@ -203,7 +206,7 @@ footer{padding:0 6vw 90px;font:400 10px M;letter-spacing:.24em;color:var(--taupe
   <p class="sub rv d2">The art of caring for yourself at the beauty studio of Alina Khusainova.</p>
   <div class="ctas rv d3"><a class="btn solid" href="https://n1085270.yclients.ru/" target="_blank" rel="noopener">Book a visit</a><a class="lnk" href="#svc">See services</a></div>
  </div>
- <div class="pic"><div class="mk "><div class="cp"><div class="pw" data-par><img src="https://khousainova-studio.ru/images/portfolio/portfolio-alina-airtouch-2.jpg" alt="" decoding="async"></div></div></div></div>
+ <div class="pic vid"><video id="card" src="../video/card.mp4" poster="../video/card.jpg" autoplay muted loop playsinline preload="auto"></video><button id="snd" type="button" aria-pressed="false">Sound</button><span class="cap">Life in the studio</span></div>
  <div class="scr">Scroll</div>
 </div>
 
@@ -304,6 +307,8 @@ footer{padding:0 6vw 90px;font:400 10px M;letter-spacing:.24em;color:var(--taupe
   lb.querySelector('.x').onclick=hide; lb.querySelector('.p').onclick=function(){show(cur-1)}; lb.querySelector('.n').onclick=function(){show(cur+1)};
   lb.onclick=function(e){if(e.target===lb)hide()};
   addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return; if(e.key==='Escape')hide(); else if(e.key==='ArrowRight')show(cur+1); else if(e.key==='ArrowLeft')show(cur-1)});
+  /* визитка: звук по кнопке */
+  var cv=$('#card'),sb=$('#snd'); if(cv&&sb){sb.onclick=function(){cv.muted=!cv.muted; sb.classList.toggle('on',!cv.muted); sb.setAttribute('aria-pressed',String(!cv.muted)); if(!cv.muted)cv.play()}; if(calm){cv.removeAttribute('autoplay');cv.pause()}}
   /* кнопка записи на телефоне прячется у финального блока */
   new IntersectionObserver(function(es){var f=$('.fab');if(f)f.style.opacity=es[0].isIntersecting?0:1},{threshold:.2}).observe($('#finale'));
   window.ready=1;
