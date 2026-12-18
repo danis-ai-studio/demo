@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пангея Туризм — демо-сайт</title><meta name="description" content="Живые экскурсии по самым красивым уголкам природы без толпы туристов.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--bg:#effaff;--t:#0b2a3c;--a:#00a6d6;--a2:#ff7b54;--fh:'Unbounded',serif;--fb:'Manrope',sans-serif;--card:#ffffff;--line:#00000014}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--t);font:17px/1.6 var(--fb);overflow-x:hidden}
+a{color:inherit}h1,h2,h3{font-family:var(--fh);line-height:1.15}section{padding:110px 7vw;position:relative}h2{font-size:clamp(30px,4.4vw,54px);margin-bottom:38px}
+header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:26px;padding:16px 5vw;transition:.3s}header:not(.s) .logo,header:not(.s) nav a,header:not(.s) .lang button:not(.on){color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}header.s{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.logo{font:700 19px var(--fh);margin-right:auto}nav a{text-decoration:none;margin:0 10px;font-size:15px;opacity:.85}nav a:hover{opacity:1;color:var(--a)}
+.lang{display:flex;border:1px solid var(--line);border-radius:30px;overflow:hidden}.lang button{border:0;background:none;color:inherit;padding:6px 12px;cursor:pointer;font:600 13px var(--fb)}.lang button.on{background:var(--a);color:var(--bg)}
+.btn{display:inline-block;background:var(--a);color:var(--bg);padding:15px 30px;border-radius:40px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px color-mix(in srgb,var(--a) 45%,transparent)}
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;color:#fff;padding-top:120px}.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:filter .3s}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,10,14,.82) 8%,rgba(8,10,14,.45) 55%,rgba(8,10,14,.15) 100%),linear-gradient(0deg,color-mix(in srgb,var(--a) 18%,transparent),transparent 60%)}
+.hero .in{position:relative;z-index:2;max-width:760px;color:#fff;text-shadow:0 2px 20px #0006}.hero h1{font-size:clamp(40px,7vw,92px);margin:18px 0}.hero p{font-size:clamp(17px,1.6vw,21px);opacity:.9;margin-bottom:34px;max-width:560px}
+.badge{display:inline-block;border:1px solid currentColor;border-radius:30px;padding:5px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:18px;justify-content:space-between;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}.card h3{font-size:21px}.card b{font:700 26px var(--fh);color:var(--a)}.note{margin-top:22px;font-size:14px;opacity:.65}
+.gr{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center;margin-bottom:90px}.gr:nth-child(even){grid-template-columns:1fr 1.2fr}.gr:nth-child(even) .gi{order:2}
+.gi{border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px #0003}.gi img{width:100%;height:118%;object-fit:cover;will-change:transform}.gi.ph{background:linear-gradient(135deg,var(--a),var(--a2))}
+.gt .num{font:700 64px var(--fh);color:var(--a);opacity:.35}.gt h3{font-size:clamp(28px,3.4vw,44px);margin:6px 0 14px}.gt p{font-size:19px;opacity:.85}
+.alt{background:color-mix(in srgb,var(--bg) 92%,var(--t))}.adv svg{width:46px;height:46px;stroke:var(--a);fill:none;stroke-width:2;margin-bottom:14px}.adv h3{font-size:22px;margin-bottom:8px}.adv p{opacity:.8}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.about p{font-size:20px;opacity:.9}
+ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;counter-reset:s}.steps li{border-top:2px solid var(--a);padding-top:22px}.steps i{font:700 15px var(--fb);font-style:normal;color:var(--a)}.steps h3{font-size:22px;margin:8px 0}
+.rev{text-align:center;border:2px dashed var(--line);border-radius:28px;padding:60px 30px}.rev h3{font-size:28px;margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:22px 0}summary{cursor:pointer;font:600 20px var(--fh);list-style:none;display:flex;justify-content:space-between}summary:after{content:"+";color:var(--a);font-size:28px;transition:.3s}details[open] summary:after{transform:rotate(45deg)}details p{margin-top:12px;opacity:.85}
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.cont dl dt{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-top:20px}.cont dd{margin:4px 0 0;font-size:19px}
+form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;display:grid;gap:14px}form input{padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}.ok{color:var(--a);font-size:15px;display:none}
+footer{padding:60px 7vw 120px;border-top:1px solid var(--line);font-size:14px}.made{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,var(--a),var(--a2));color:var(--bg);border-radius:24px;padding:28px 34px;margin-bottom:30px;font:600 20px var(--fh)}
+.made .btn{background:var(--bg);color:var(--t)}.cred{opacity:.5;font-size:12px}.cred a{opacity:.9}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}#fx svg,#fx div{pointer-events:none}
+body.skymode #fx{z-index:-1}body.skymode{background:transparent}body.skymode .alt{background:#00000022}
+@media(max-width:820px){nav{display:none}section{padding:80px 6vw}.gr,.gr:nth-child(even),.about,.cont{grid-template-columns:1fr}.gr:nth-child(even) .gi{order:0}#fx>*{transform-origin:right bottom;scale:.65}header .btn{display:none}}
+
+</style></head><body class="">
+<header id="hd"><div class="logo"><span data-i="name">Пангея Туризм</span></div><nav><a href="#s"><span data-i="ui_nav_s">Услуги</span></a><a href="#g"><span data-i="ui_nav_g">Галерея</span></a><a href="#h"><span data-i="ui_nav_h">Как работаем</span></a><a href="#f"><span data-i="ui_nav_f">Вопросы</span></a><a href="#c"><span data-i="ui_nav_c">Контакты</span></a></nav>
+<div class="lang"><button data-l="ru" class="on">RU</button><button data-l="en">EN</button></div><a class="btn" href="#c"><span data-i="cta">Выбрать маршрут</span></a></header>
+<section class="hero"><img class="bgimg" src="img/hero.jpg" alt=""><div class="in"><span class="badge"><span data-i="ui_badge">Демо-сайт для вас</span> · DANIS</span><h1><span data-i="ht">Откройте дикие тропики заново</span></h1><p><span data-i="hs">Живые экскурсии по самым красивым уголкам природы без толпы туристов.</span></p><a class="btn" href="#c"><span data-i="cta2">Выбрать маршрут</span></a></div></section>
+<section id="s"><h2 class="rv"><span data-i="ui_prices">Услуги и цены</span></h2><div class="grid"><div class="card rv"><h3><span data-i="s0">Морская прогулка по островам</span></h3><b><small>ваша цена</small></b></div><div class="card rv"><h3><span data-i="s1">Экскурсия по городу</span></h3><b><small>ваша цена</small></b></div><div class="card rv"><h3><span data-i="s2">Тур на весь день</span></h3><b><small>ваша цена</small></b></div><div class="card rv"><h3><span data-i="s3">Трансфер из аэропорта</span></h3><b><small>ваша цена</small></b></div></div><p class="note"><span data-i="ui_note">Цены примерные — ориентир по рынку. Мастер указывает свои.</span></p></section>
+<section id="g" class="alt"><h2 class="rv"><span data-i="gtitle">Маршруты</span></h2><article class="gr rv"><div class="gi"><img loading="lazy" src="img/g0.jpg" alt="Острова"></div><div class="gt"><span class="num">01</span><h3><span data-i="g0">Острова</span></h3><p><span data-i="gd0">Белоснежные пляжи и лазурная вода далеких атоллов ждут вас.</span></p></div></article><article class="gr rv"><div class="gi"><img loading="lazy" src="img/g1.jpg" alt="Водопады"></div><div class="gt"><span class="num">02</span><h3><span data-i="g1">Водопады</span></h3><p><span data-i="gd1">Скрытые в джунглях потоки прохладной воды среди зелени.</span></p></div></article><article class="gr rv"><div class="gi"><img loading="lazy" src="img/g2.jpg" alt="Храмы"></div><div class="gt"><span class="num">03</span><h3><span data-i="g2">Храмы</span></h3><p><span data-i="gd2">Древние святилища наполнены атмосферой умиротворения и покоя.</span></p></div></article><article class="gr rv"><div class="gi"><img loading="lazy" src="img/g3.jpg" alt="Дайвинг"></div><div class="gt"><span class="num">04</span><h3><span data-i="g3">Дайвинг</span></h3><p><span data-i="gd3">Исследуйте богатый подводный мир теплых тропических морей.</span></p></div></article><article class="gr rv"><div class="gi"><img loading="lazy" src="img/g4.jpg" alt="Закаты"></div><div class="gt"><span class="num">05</span><h3><span data-i="g4">Закаты</span></h3><p><span data-i="gd4">Провожайте солнце у океана в лучах заходящего золота.</span></p></div></article></section>
+<section><h2 class="rv"><span data-i="ui_adv">Почему мы</span></h2><div class="grid"><div class="adv rv"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><h3><span data-i="a0">Маленькие группы</span></h3><p><span data-i="ad0">Никакой суеты и спешки в окружении незнакомцев.</span></p></div><div class="adv rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3><span data-i="a1">Местные гиды</span></h3><p><span data-i="ad1">Знают каждый потаенный угол и интересные истории.</span></p></div><div class="adv rv"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.4-.6z"/></svg><h3><span data-i="a2">Гибкий график</span></h3><p><span data-i="ad2">Подстраиваемся под погоду и ваше настроение.</span></p></div><div class="adv rv"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><h3><span data-i="a3">Дикая природа</span></h3><p><span data-i="ad3">Только аутентичные локации вдалеке от шумных дорог.</span></p></div></div></section>
+<section class="alt"><div class="about"><h2 class="rv"><span data-i="abt">Путешествия с душой</span></h2><p class="rv"><span data-i="ab">Мы создаем авторские маршруты для тех, кто ценит свободу и искренние эмоции. Забудьте про скучные автобусные туры и стандартные программы. Показываем места, которые западают в сердце навсегда.</span></p></div></section>
+<section id="h"><h2 class="rv"><span data-i="ui_how">Как мы работаем</span></h2><ol class="steps"><li class="rv"><i>1</i><h3><span data-i="st0">Оставьте заявку</span></h3><p><span data-i="sd0">Расскажите нам о своих пожеланиях к будущей поездке.</span></p></li><li class="rv"><i>2</i><h3><span data-i="st1">Обсудим детали</span></h3><p><span data-i="sd1">Подберем идеальный маршрут специально под ваш вкус.</span></p></li><li class="rv"><i>3</i><h3><span data-i="st2">Встретимся в путь</span></h3><p><span data-i="sd2">Заберем вас из отеля в назначенное комфортное время.</span></p></li><li class="rv"><i>4</i><h3><span data-i="st3">Наслаждайтесь видом</span></h3><p><span data-i="sd3">Получайте удовольствие от каждого момента и отдыхайте.</span></p></li></ol></section>
+<section class="alt"><h2 class="rv"><span data-i="ui_rev">Отзывы</span></h2><div class="rev rv"><h3><span data-i="ui_rev_t">Здесь будут ваши отзывы</span></h3><p><span data-i="ui_rev_d">На готовом сайте — только настоящие отзывы ваших клиентов.</span></p></div></section>
+<section id="f"><h2 class="rv"><span data-i="ui_faq">Частые вопросы</span></h2><details class="rv"><summary><span data-i="q0">Что взять с собой на экскурсию?</span></summary><p><span data-i="qa0">Удобную обувь, купальник, головной убор и хорошее настроение. Все остальное мы уже подготовили.</span></p></details><details class="rv"><summary><span data-i="q1">Сложно ли будет физически?</span></summary><p><span data-i="qa1">Маршруты составлены так, чтобы было комфортно каждому участнику независимо от подготовки.</span></p></details><details class="rv"><summary><span data-i="q2">Можно ли изменить программу на месте?</span></summary><p><span data-i="qa2">Да, наши поездки гибкие, и мы всегда можем сделать остановку там, где вам понравилось.</span></p></details><details class="rv"><summary><span data-i="q3">Как забронировать поездку?</span></summary><p><span data-i="qa3">Просто напишите нам в мессенджер или оставьте заявку на сайте для обсуждения деталей.</span></p></details></section>
+<section id="c" class="alt"><h2 class="rv"><span data-i="ui_cont">Контакты</span></h2><div class="cont"><dl class="rv"><dt><span data-i="ui_phone">Телефон</span></dt><dd><span data-i="ui_phone_v">+7 (000) 000-00-00</span></dd><dt><span data-i="ui_addr">Адрес</span></dt><dd><span data-i="ui_addr_v">35 улица Дзержинского</span></dd><dt><span data-i="ui_hours">Часы работы</span></dt><dd><span data-i="ui_hours_v">Mo-Fr 11:00-13:00, 14:00-19:00</span></dd></dl>
+<form class="rv" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'"><h3><span data-i="ui_form_t">Оставьте заявку</span></h3><input required data-ph="ui_name" placeholder="Ваше имя"><input required data-ph="ui_tel" placeholder="Телефон"><button class="btn"><span data-i="ui_send">Отправить</span></button><p class="ok"><span data-i="ui_demo_ok">Это демо-сайт: заявки придут вам в Телеграм, когда сайт будет ваш.</span></p></form></div></section>
+<footer><div class="made"><span><span data-i="ui_made">Такой сайт для вашего бизнеса — DANIS ИИ Студия</span></span><a class="btn" href="https://t.me/khusa24" target="_blank"><span data-i="ui_order">Заказать сайт</span></a></div><p hidden><a href="../index.html">← <span data-i="ui_all">Все демо-сайты</span></a></p><p class="cred"><span data-i="ui_credits">Фото: Openverse, свободные лицензии</span>: Сгенерировано Gemini — Gemini (Google) · <a href="https://www.flickr.com/photos/81035303@N00/52483343314" target="_blank" rel="noopener">Tropical Islands boat</a> — ftrc, CC BY-SA 2.0 · <a href="https://www.flickr.com/photos/138892959@N03/33091319768" target="_blank" rel="noopener">Jungle waterfall - Goa</a> — Maciej Kraus, CC BY 2.0 · <a href="https://www.flickr.com/photos/109466898@N08/28262002883" target="_blank" rel="noopener">Asian Temple</a> — sergej.truschkin, CC BY 2.0 · <a href="https://www.flickr.com/photos/40322276@N04/5514332777" target="_blank" rel="noopener">Coral Reef</a> — NOAA&#x27;s National Ocean Service, CC PDM 1.0 · <a href="https://www.flickr.com/photos/11172034@N08/7642979672" target="_blank" rel="noopener">Beach Sunset</a> — pink_pixie21, CC BY 2.0</p></footer>
+<div id="fx"></div>
+<script>
+const D={"ru": {"ui_nav_s": "Услуги", "ui_nav_g": "Галерея", "ui_nav_h": "Как работаем", "ui_nav_f": "Вопросы", "ui_nav_c": "Контакты", "ui_from_": "от", "ui_free": "бесплатно", "ui_rub": "₽", "ui_prices": "Услуги и цены", "ui_note": "Цены примерные — ориентир по рынку. Мастер указывает свои.", "ui_adv": "Почему мы", "ui_how": "Как мы работаем", "ui_rev": "Отзывы", "ui_rev_t": "Здесь будут ваши отзывы", "ui_rev_d": "На готовом сайте — только настоящие отзывы ваших клиентов.", "ui_faq": "Частые вопросы", "ui_cont": "Контакты", "ui_phone": "Телефон", "ui_phone_v": "+7 (000) 000-00-00", "ui_addr": "Адрес", "ui_addr_v": "35 улица Дзержинского", "ui_hours": "Часы работы", "ui_hours_v": "Mo-Fr 11:00-13:00, 14:00-19:00", "ui_form_t": "Оставьте заявку", "ui_name": "Ваше имя", "ui_tel": "Телефон", "ui_send": "Отправить", "ui_demo_ok": "Это демо-сайт: заявки придут вам в Телеграм, когда сайт будет ваш.", "ui_badge": "Демо-сайт для вас", "ui_made": "Такой сайт для вашего бизнеса — DANIS ИИ Студия", "ui_order": "Заказать сайт", "ui_credits": "Фото: Openverse, свободные лицензии", "ui_inhale": "вдох", "ui_exhale": "выдох", "ui_ordertxt": "Порядок в учёте", "ui_all": "Все демо-сайты", "s0": "Морская прогулка по островам", "s1": "Экскурсия по городу", "s2": "Тур на весь день", "s3": "Трансфер из аэропорта", "g0": "Острова", "gd0": "Белоснежные пляжи и лазурная вода далеких атоллов ждут вас.", "g1": "Водопады", "gd1": "Скрытые в джунглях потоки прохладной воды среди зелени.", "g2": "Храмы", "gd2": "Древние святилища наполнены атмосферой умиротворения и покоя.", "g3": "Дайвинг", "gd3": "Исследуйте богатый подводный мир теплых тропических морей.", "g4": "Закаты", "gd4": "Провожайте солнце у океана в лучах заходящего золота.", "a0": "Маленькие группы", "ad0": "Никакой суеты и спешки в окружении незнакомцев.", "a1": "Местные гиды", "ad1": "Знают каждый потаенный угол и интересные истории.", "a2": "Гибкий график", "ad2": "Подстраиваемся под погоду и ваше настроение.", "a3": "Дикая природа", "ad3": "Только аутентичные локации вдалеке от шумных дорог.", "st0": "Оставьте заявку", "sd0": "Расскажите нам о своих пожеланиях к будущей поездке.", "st1": "Обсудим детали", "sd1": "Подберем идеальный маршрут специально под ваш вкус.", "st2": "Встретимся в путь", "sd2": "Заберем вас из отеля в назначенное комфортное время.", "st3": "Наслаждайтесь видом", "sd3": "Получайте удовольствие от каждого момента и отдыхайте.", "q0": "Что взять с собой на экскурсию?", "qa0": "Удобную обувь, купальник, головной убор и хорошее настроение. Все остальное мы уже подготовили.", "q1": "Сложно ли будет физически?", "qa1": "Маршруты составлены так, чтобы было комфортно каждому участнику независимо от подготовки.", "q2": "Можно ли изменить программу на месте?", "qa2": "Да, наши поездки гибкие, и мы всегда можем сделать остановку там, где вам понравилось.", "q3": "Как забронировать поездку?", "qa3": "Просто напишите нам в мессенджер или оставьте заявку на сайте для обсуждения деталей.", "name": "Пангея Туризм", "cta": "Выбрать маршрут", "ht": "Откройте дикие тропики заново", "hs": "Живые экскурсии по самым красивым уголкам природы без толпы туристов.", "cta2": "Выбрать маршрут", "gtitle": "Маршруты", "abt": "Путешествия с душой", "ab": "Мы создаем авторские маршруты для тех, кто ценит свободу и искренние эмоции. Забудьте про скучные автобусные туры и стандартные программы. Показываем места, которые западают в сердце навсегда."}, "en": {"ui_nav_s": "Services", "ui_nav_g": "Gallery", "ui_nav_h": "How we work", "ui_nav_f": "FAQ", "ui_nav_c": "Contacts", "ui_from_": "from", "ui_free": "free", "ui_rub": "₽", "ui_prices": "Services & prices", "ui_note": "Prices are approximate market guides. The owner sets their own.", "ui_adv": "Why us", "ui_how": "How we work", "ui_rev": "Reviews", "ui_rev_t": "Your reviews will be here", "ui_rev_d": "The finished site shows only real reviews from your clients.", "ui_faq": "FAQ", "ui_cont": "Contacts", "ui_phone": "Phone", "ui_phone_v": "+7 (000) 000-00-00", "ui_addr": "Address", "ui_addr_v": "35 улица Дзержинского", "ui_hours": "Opening hours", "ui_hours_v": "Mo-Fr 11:00-13:00, 14:00-19:00", "ui_form_t": "Leave a request", "ui_name": "Your name", "ui_tel": "Phone", "ui_send": "Send", "ui_demo_ok": "This is a demo site: requests will go to your Telegram once the site is yours.", "ui_badge": "Demo for you", "ui_made": "A site like this for your business — DANIS AI Studio", "ui_order": "Order a site", "ui_credits": "Photos: Openverse, free licenses", "ui_inhale": "inhale", "ui_exhale": "exhale", "ui_ordertxt": "Books in order", "ui_all": "All demo sites", "s0": "Island boat trip", "s1": "City tour", "s2": "Full-day tour", "s3": "Airport transfer", "g0": "Islands", "gd0": "Pristine white beaches and crystal lagoons await your footprints.", "g1": "Waterfalls", "gd1": "Hidden jungle streams cascading down into cool emerald pools.", "g2": "Temples", "gd2": "Ancient shrines filled with quiet atmosphere and deep history.", "g3": "Diving", "gd3": "Discover vibrant marine life beneath warm tropical waves.", "g4": "Sunsets", "gd4": "Watch the sun melt into the ocean in golden hues.", "a0": "Small private groups", "ad0": "No rush or crowded buses with strangers around.", "a1": "Local expert guides", "ad1": "Know every hidden path and fascinating local story.", "a2": "Flexible schedule", "ad2": "We adapt easily to weather and your mood.", "a3": "Untouched nature", "ad3": "Only authentic locations far from busy highways.", "st0": "Send a request", "sd0": "Share your preferences for the upcoming adventure.", "st1": "Plan details", "sd1": "We tailor the perfect route to match your style.", "st2": "Hit the road", "sd2": "We pick you up from your hotel at a comfortable time.", "st3": "Enjoy the view", "sd3": "Savor every single moment and relax completely.", "q0": "What should I bring along?", "qa0": "Comfortable shoes, swimwear, a hat, and good vibes. We will take care of everything else.", "q1": "Are the tours physically demanding?", "qa1": "Our routes are designed to be comfortable for anyone regardless of fitness level.", "q2": "Can we change the itinerary on the go?", "qa2": "Yes, our trips are flexible and we can always pause wherever you wish.", "q3": "How do I book a tour?", "qa3": "Simply drop us a message online to discuss your dates and preferences.", "name": "Пангея Туризм", "cta": "Choose your trip", "ht": "Explore the wild tropics anew", "hs": "Authentic journeys to breathtaking natural spots away from massive tourist crowds.", "cta2": "Choose your trip", "gtitle": "Routes", "abt": "Travel with soul", "ab": "We design custom journeys for those who value freedom and genuine emotions. Forget about boring bus tours and standard schedules. We take you to places that steal your heart forever."}};let L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'ru';
+function I(k){return (D[L]||D.ru)['ui_'+k]||k}
+function setL(l){L=l;localStorage.setItem('lang',l);document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=D[l][e.dataset.i];if(v!=null)e.textContent=v});
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=D[l][e.dataset.ph]);document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));document.title=D[l].name+(l=='ru'?' — демо-сайт':' — demo site')}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+/* Фирменные анимации демо-сайтов (DANIS, 09.12.2026). FX[name] = {html, css, init(el), up(p, el)}; p — доля прокрутки 0..1. */
+const A = 'var(--a)', A2 = 'var(--a2)', T = 'var(--t)';
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (c1, c2, t) => 'rgb(' + hex(c1).map((v, i) => Math.round(lerp(v, hex(c2)[i], t))).join(',') + ')';
+const FX = {
+hook: {
+  html: `<div class="fx-line"></div><svg class="fx-hook" viewBox="0 0 60 110"><circle cx="30" cy="8" r="6" fill="none" stroke="${T}" stroke-width="3"/>
+    <path d="M30 14 V70 A18 18 0 1 1 12 52" fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round"/><path d="M12 52 l-6 12 l12 -4z" fill="${T}"/>
+    <ellipse cx="30" cy="34" rx="9" ry="13" fill="${A}"/></svg>
+    <svg class="fx-fish" viewBox="0 0 120 50"><path d="M10 25 Q40 0 80 25 Q40 50 10 25z" fill="${A2}"/><path d="M80 25 l25 -15 v30z" fill="${A2}"/><circle cx="28" cy="21" r="3" fill="#fff"/></svg>`,
+  css: `.fx-line{position:fixed;right:7vw;top:0;width:2px;background:${T};opacity:.7}.fx-hook{position:fixed;right:calc(7vw - 29px);width:60px;transform-origin:30px 0}
+    .fx-fish{position:fixed;width:110px;top:60vh;left:-130px;opacity:.85;animation:swim 14s linear infinite}@keyframes swim{to{left:110vw}}`,
+  up(p, el) { const h = 12 + p * 72; el.querySelector('.fx-line').style.height = h + 'vh'; const k = el.querySelector('.fx-hook');
+    k.style.top = h + 'vh'; k.style.transform = `rotate(${Math.sin(Date.now() / 700) * 6}deg)`; }
+},
+scissors: {
+  html: `<div class="fx-cut"></div><svg class="fx-sc" viewBox="0 0 100 100"><g class="b1"><path d="M50 50 L95 40 L95 46z" fill="${A}"/><circle cx="25" cy="62" r="13" fill="none" stroke="${T}" stroke-width="6"/><path d="M50 50 L33 58" stroke="${T}" stroke-width="6"/></g>
+    <g class="b2"><path d="M50 50 L95 60 L95 54z" fill="${A}"/><circle cx="25" cy="38" r="13" fill="none" stroke="${T}" stroke-width="6"/><path d="M50 50 L33 42" stroke="${T}" stroke-width="6"/></g><circle cx="50" cy="50" r="4" fill="${T}"/></svg>`,
+  css: `.fx-cut{position:fixed;left:5vw;top:0;border-left:2px dashed ${A};opacity:.8}.fx-sc{position:fixed;left:calc(5vw - 40px);width:80px;transform:rotate(90deg)}.fx-sc g{transform-origin:50px 50px}`,
+  up(p, el) { const y = 10 + p * 75; el.querySelector('.fx-cut').style.height = y + 'vh'; const s = el.querySelector('.fx-sc'); s.style.top = `calc(${y}vh - 40px)`;
+    const a = 6 + 10 * Math.abs(Math.sin(scrollY / 40)); s.querySelector('.b1').style.transform = `rotate(${a}deg)`; s.querySelector('.b2').style.transform = `rotate(${-a}deg)`; }
+},
+cup: {
+  html: `<svg class="fx-cup" viewBox="0 0 120 130"><g class="steam" stroke="${T}" stroke-width="3" fill="none" opacity=".6"><path d="M40 30 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M60 30 q-8 -10 0 -20 q8 -10 0 -20"/><path d="M80 30 q-8 -10 0 -20 q8 -10 0 -20"/></g>
+    <clipPath id="cupc"><path d="M20 40 H100 L92 115 Q90 125 80 125 H40 Q30 125 28 115z"/></clipPath><rect class="liq" clip-path="url(#cupc)" x="0" y="125" width="120" height="90" fill="#6b3e26"/>
+    <rect class="foam" clip-path="url(#cupc)" x="0" y="125" width="120" height="6" fill="#e9cfa9"/>
+    <path d="M20 40 H100 L92 115 Q90 125 80 125 H40 Q30 125 28 115z" fill="none" stroke="${T}" stroke-width="4"/><path d="M100 55 q22 2 18 25 q-4 18 -24 18" fill="none" stroke="${T}" stroke-width="4"/></svg>`,
+  css: `.fx-cup{position:fixed;right:3vw;bottom:3vh;width:110px}.fx-cup .steam{animation:st 3s ease-in-out infinite}@keyframes st{50%{transform:translateY(-6px);opacity:.2}}`,
+  up(p, el) { const y = 125 - p * 82; el.querySelector('.liq').setAttribute('y', y); el.querySelector('.foam').setAttribute('y', y); el.querySelector('.steam').style.display = p > .6 ? '' : 'none'; }
+},
+cake: {
+  html: `<svg class="fx-cake" viewBox="0 0 140 150"><rect x="10" y="135" width="120" height="8" rx="4" fill="${T}" opacity=".5"/>
+    <rect class="l1" x="15" y="105" width="110" height="30" rx="6" fill="${A}"/><rect class="l2" x="25" y="78" width="90" height="28" rx="6" fill="${A2}"/>
+    <rect class="l3" x="37" y="54" width="66" height="25" rx="6" fill="${A}"/><path class="cr" d="M37 56 q8 10 16 0 q8 10 17 0 q8 10 16 0 q8 10 17 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g class="ch"><circle cx="70" cy="42" r="9" fill="#d62839"/><path d="M70 34 q4 -14 14 -16" stroke="#3a5a40" stroke-width="3" fill="none"/></g></svg>`,
+  css: `.fx-cake{position:fixed;right:3vw;bottom:3vh;width:120px}.fx-cake>*{transition:transform .5s,opacity .5s}`,
+  up(p, el) { [['.l1', .05], ['.l2', .3], ['.l3', .55], ['.cr', .7], ['.ch', .88]].forEach(([s, t]) => { const e = el.querySelector(s), on = p > t;
+    e.style.opacity = on ? 1 : 0; e.style.transform = on ? 'none' : 'translateY(-40px)'; }); }
+},
+tooth: {
+  html: `<svg class="fx-tooth" viewBox="0 0 120 130"><path class="tt" d="M30 20 Q60 5 90 20 Q110 30 100 60 Q95 80 90 110 Q86 125 78 110 Q70 85 60 85 Q50 85 42 110 Q34 125 30 110 Q25 80 20 60 Q10 30 30 20z" stroke="${T}" stroke-width="3"/>
+    <g class="sp" fill="${A}"><path d="M98 12 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/><path d="M18 8 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g>
+    <g class="br"><rect x="5" y="62" width="70" height="8" rx="4" fill="${A2}"/><rect x="60" y="52" width="22" height="12" rx="2" fill="#fff" stroke="${A}"/></g></svg>`,
+  css: `.fx-tooth{position:fixed;right:3vw;bottom:3vh;width:110px}.fx-tooth .sp{animation:tw 1.2s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}`,
+  up(p, el) { el.querySelector('.tt').style.fill = mix('#e3cf8f', '#ffffff', clamp(p * 1.15)); el.querySelector('.sp').style.display = p > .85 ? '' : 'none';
+    el.querySelector('.br').style.transform = `translateX(${Math.sin(scrollY / 25) * 14}px)`; el.querySelector('.br').style.opacity = p > .9 ? 0 : 1; }
+},
+barbell: {   // рука поднимает гантелю по мере прокрутки (10.12.2026)
+  html: `<svg class="fx-arm" viewBox="0 0 280 260">
+    <path d="M30 250 C40 200 60 175 95 165 L150 158 C168 156 176 170 170 184 C164 196 150 196 140 194 L100 198 C80 205 70 225 72 250 Z" fill="#e9b08c" stroke="#b97a55" stroke-width="3"/>
+    <path d="M70 196 C82 178 104 168 128 170" fill="none" stroke="#c98d68" stroke-width="3" opacity=".7"/>
+    <g class="fore"><path d="M150 170 C160 150 160 120 156 92 C154 80 140 80 136 92 C132 120 132 150 138 172 Z" fill="#e9b08c" stroke="#b97a55" stroke-width="3"/>
+      <circle cx="146" cy="78" r="17" fill="#e0a27c" stroke="#b97a55" stroke-width="3"/>
+      <g class="db"><rect x="106" y="72" width="80" height="12" rx="5" fill="${T}"/>
+        <rect x="92" y="54" width="18" height="48" rx="5" fill="${A}"/><rect x="182" y="54" width="18" height="48" rx="5" fill="${A}"/>
+        <rect x="84" y="62" width="10" height="32" rx="3" fill="${A2}"/><rect x="198" y="62" width="10" height="32" rx="3" fill="${A2}"/></g></g></svg>`,
+  css: `.fx-arm{position:fixed;right:1vw;bottom:2vh;width:200px;filter:drop-shadow(0 8px 18px #0008);z-index:5}.fx-arm .fore{transform-origin:146px 176px;transition:transform .08s linear}
+    @media(max-width:700px){.fx-arm{width:110px}}`,
+  up(p, el) { const k = (Math.sin(p * Math.PI * 6 - Math.PI / 2) + 1) / 2;          // три подъёма за страницу
+    el.querySelector('.fore').style.transform = `rotate(${30 - k * 95}deg)`; }
+},
+breath: {
+  html: `<div class="fx-br"><div class="o"></div><span class="w"></span></div>`,
+  css: `.fx-br{position:fixed;right:3vw;bottom:4vh;width:130px;height:130px;display:grid;place-items:center}.fx-br .o{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,${A} 0,${A2} 70%);opacity:.55;transition:transform .25s}
+    .fx-br .w{position:relative;font:600 13px/1 var(--fb);color:${T};letter-spacing:.1em;text-transform:uppercase}`,
+  last: 0,
+  up(p, el) { const ph = Math.sin(scrollY / 160); el.querySelector('.o').style.transform = `scale(${.6 + .4 * (ph + 1) / 2})`;
+    el.querySelector('.w').textContent = (ph > this.last ? I('inhale') : I('exhale')); this.last = ph; }
+},
+foam: {
+  html: `<div class="fx-bub"></div>`,
+  css: `.fx-bub{position:fixed;inset:0;overflow:hidden}.fx-bub i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid ${A};background:radial-gradient(circle at 30% 30%,#fff8,transparent 60%);animation:bub linear forwards}
+    @keyframes bub{to{transform:translateY(-115vh) translateX(var(--dx))}} .hero .dirt{position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 40%,#5b4a3a55 0 3px,transparent 3px 14px),repeating-radial-gradient(circle at 70% 60%,#3a2e2455 0 2px,transparent 2px 11px);pointer-events:none;transition:opacity .3s}`,
+  init(el) { const h = document.querySelector('.hero'); const d = document.createElement('div'); d.className = 'dirt'; h.appendChild(d);
+    setInterval(() => { if (document.hidden) return; const b = document.createElement('i'), s = 10 + Math.random() * 34; Object.assign(b.style, { width: s + 'px', height: s + 'px', left: Math.random() * 100 + 'vw', animationDuration: 5 + Math.random() * 6 + 's' });
+      b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); el.querySelector('.fx-bub').appendChild(b); setTimeout(() => b.remove(), 12000); }, 450); },
+  up(p) { const d = document.querySelector('.hero .dirt'); if (d) d.style.opacity = clamp(1 - p * 5); }
+},
+roller: {
+  html: `<div class="fx-paint"></div><svg class="fx-rol" viewBox="0 0 90 120"><rect x="5" y="5" width="80" height="26" rx="10" fill="${A}"/><path d="M85 18 h-2 v28 h-38 v20" stroke="${T}" stroke-width="5" fill="none"/><rect x="38" y="64" width="14" height="50" rx="5" fill="${T}"/></svg>`,
+  css: `.fx-paint{position:fixed;left:3vw;top:0;width:64px;background:${A};opacity:.35;border-radius:0 0 12px 12px}.fx-rol{position:fixed;left:calc(3vw - 6px);width:76px}`,
+  up(p, el) { const y = 8 + p * 74; el.querySelector('.fx-paint').style.height = y + 2 + 'vh'; el.querySelector('.fx-rol').style.top = y + 'vh'; }
+},
+squeegee: {
+  html: ``, css: `.hero canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}`,
+  init() { const h = document.querySelector('.hero'), c = document.createElement('canvas'); c.className = 'dust'; h.appendChild(c); const x = c.getContext('2d');
+    const fit = () => { c.width = h.offsetWidth; c.height = h.offsetHeight; x.fillStyle = 'rgba(120,110,95,.55)'; x.fillRect(0, 0, c.width, c.height);
+      for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(70,60,50,${Math.random() * .5})`; x.beginPath(); x.arc(Math.random() * c.width, Math.random() * c.height, Math.random() * 4, 0, 7); x.fill(); } }; fit();
+    x.globalCompositeOperation = 'destination-out'; const wipe = (px, py, r) => { x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
+    h.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); wipe(e.clientX - b.left, e.clientY - b.top, 70); });
+    setTimeout(() => { for (let i = 0; i < 18; i++) wipe(c.width * .15 + i * c.width * .04, c.height * .5 + Math.sin(i) * 60, 60); }, 600); this.c = c; this.x = x; },
+  up(p) { if (this.x && p > .02) { const c = this.c; this.x.fillRect(0, 0, c.width, c.height * clamp(p * 6)); } }
+},
+scales: {
+  html: `<svg class="fx-scl" viewBox="0 0 140 130"><rect x="66" y="20" width="8" height="95" fill="${T}"/><rect x="40" y="112" width="60" height="10" rx="4" fill="${T}"/>
+    <g class="beam"><rect x="10" y="18" width="120" height="6" rx="3" fill="${A}"/><g class="pl"><path d="M18 21 L8 60 M18 21 L28 60" stroke="${T}" stroke-width="1.5"/><path d="M2 60 h32 q-4 12 -16 12 q-12 0 -16 -12z" fill="${A}"/></g>
+    <g class="pr"><path d="M122 21 L112 60 M122 21 L132 60" stroke="${T}" stroke-width="1.5"/><path d="M106 60 h32 q-4 12 -16 12 q-12 0 -16 -12z" fill="${A}"/></g></g><circle cx="70" cy="21" r="6" fill="${A2}"/></svg>`,
+  css: `.fx-scl{position:fixed;right:3vw;bottom:3vh;width:120px}.fx-scl .beam{transform-origin:70px 21px;transition:transform .3s}.fx-scl .pl{transform-origin:18px 21px}.fx-scl .pr{transform-origin:122px 21px}`,
+  up(p, el) { const a = (1 - p) * -16; el.querySelector('.beam').style.transform = `rotate(${a}deg)`; el.querySelector('.pl').style.transform = el.querySelector('.pr').style.transform = `rotate(${-a}deg)`; }
+},
+counter: {
+  html: `<div class="fx-calc"><small></small><b>0%</b><div class="bar"><i></i></div></div>`,
+  css: `.fx-calc{position:fixed;right:3vw;bottom:3vh;width:150px;padding:12px 14px;border-radius:14px;background:${T};color:var(--bg);font-family:var(--fb);box-shadow:0 10px 30px #0003}
+    .fx-calc small{display:block;font-size:11px;opacity:.7}.fx-calc b{font:700 30px/1.1 var(--fh);color:${A2}}.fx-calc .bar{height:6px;background:#fff2;border-radius:3px;margin-top:6px}.fx-calc .bar i{display:block;height:100%;background:${A2};border-radius:3px}`,
+  up(p, el) { const v = Math.round(p * 100); el.querySelector('small').textContent = I('order'); el.querySelector('b').textContent = v + '%'; el.querySelector('i').style.width = v + '%'; }
+},
+aperture: {
+  html: `<svg class="fx-ap" viewBox="-60 -60 120 120"><circle r="56" fill="${T}"/><g class="bl"></g><circle r="56" fill="none" stroke="${A}" stroke-width="4"/></svg>`,
+  css: `.fx-ap{position:fixed;right:3vw;bottom:3vh;width:110px}`,
+  init(el) { const g = el.querySelector('.bl'); for (let i = 0; i < 7; i++) g.insertAdjacentHTML('beforeend', `<path class="bd" d="M0 0 L60 -10 L52 30z" fill="#333" stroke="#111" transform="rotate(${i * 51.4})"/>`); },
+  up(p, el) { const o = clamp(p * 1.3); el.querySelectorAll('.bd').forEach((b, i) => b.setAttribute('transform', `rotate(${i * 51.4 + o * 40}) translate(${o * 38} 0)`));
+    const img = document.querySelector('.hero .bgimg'); if (img) img.style.filter = `blur(${clamp(1 - p * 6) * 14}px)`; }
+},
+rings: {
+  html: `<svg class="fx-r1" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="${A}" stroke-width="7"/></svg><svg class="fx-r2" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="${A2}" stroke-width="7"/><path d="M30 2 l5 6 h-10z" fill="#fff"/></svg><div class="fx-conf"></div>`,
+  css: `.fx-r1,.fx-r2{position:fixed;bottom:4vh;width:60px}.fx-conf{position:fixed;inset:0;pointer-events:none}.fx-conf i{position:absolute;top:-10px;width:8px;height:14px;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}`,
+  done: false,
+  up(p, el) { const k = clamp(p * 1.05); el.querySelector('.fx-r1').style.left = `calc(${lerp(4, 50, k)}vw - ${lerp(0, 42, k)}px)`; el.querySelector('.fx-r2').style.left = `calc(${lerp(92, 50, k)}vw - ${lerp(60, 18, k)}px)`;
+    if (p > .97 && !this.done) { this.done = true; const c = el.querySelector('.fx-conf'); for (let i = 0; i < 80; i++) { const d = document.createElement('i');
+      Object.assign(d.style, { left: Math.random() * 100 + 'vw', background: ['#c48b6a', '#9fb7a0', '#f2d0a9', '#fff'][i % 4], animationDelay: Math.random() + 's' }); c.appendChild(d); setTimeout(() => d.remove(), 4500); } }
+    if (p < .9) this.done = false; }
+},
+bloom: {
+  html: `<svg class="fx-fl" viewBox="-60 -70 120 170"><path class="stem" d="M0 95 C -10 60 10 40 0 0" stroke="#5f8d4e" stroke-width="5" fill="none"/><path d="M0 60 q -30 -10 -34 -30 q 22 4 34 30" fill="#5f8d4e"/><g class="pe"></g><circle r="10" fill="#f9c74f"/></svg>`,
+  css: `.fx-fl{position:fixed;right:3vw;bottom:2vh;width:110px}`,
+  init(el) { const g = el.querySelector('.pe'); for (let i = 0; i < 8; i++) g.insertAdjacentHTML('beforeend', `<ellipse class="pt" cx="0" cy="-22" rx="11" ry="22" fill="${i % 2 ? A : A2}" transform="rotate(${i * 45})"/>`); },
+  up(p, el) { const o = clamp(p * 1.2); el.querySelectorAll('.pt').forEach((e, i) => e.setAttribute('transform', `rotate(${i * 45 + (1 - o) * 30}) scale(${.15 + .85 * o})`)); }
+},
+paws: {
+  html: `<div class="fx-paws"></div>`,
+  css: `.fx-paws{position:fixed;inset:0;overflow:hidden}.fx-paws svg{position:absolute;width:30px;opacity:.5;animation:pf 2.6s forwards}@keyframes pf{to{opacity:0}}`,
+  last: 0, n: 0,
+  paw(x, y, r) { const s = `<svg viewBox="0 0 40 40" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><ellipse cx="20" cy="26" rx="10" ry="8" fill="${A}"/><circle cx="9" cy="14" r="4" fill="${A}"/><circle cx="17" cy="8" r="4" fill="${A}"/><circle cx="25" cy="8" r="4" fill="${A}"/><circle cx="32" cy="14" r="4" fill="${A}"/></svg>`;
+    const w = document.querySelector('.fx-paws'); w.insertAdjacentHTML('beforeend', s); const e = w.lastElementChild; setTimeout(() => e.remove(), 2700); },
+  init() { let t = 0; addEventListener('pointermove', e => { if (Date.now() - t < 160) return; t = Date.now(); this.paw(e.clientX - 15 + (this.n++ % 2 ? 14 : -14), e.clientY - 15, 20); }); },
+  up(p) { if (Math.abs(scrollY - this.last) > 110) { this.last = scrollY; const x = innerWidth * .04 + (this.n++ % 2 ? 26 : 0); this.paw(x, innerHeight * .5, 180); } }
+},
+pencil: {
+  html: `<svg class="fx-pen" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="tr" d="M50 0 C 90 80 10 160 50 240 S 90 400 50 480 S 10 640 50 720 S 90 880 50 1000" stroke="${A}" stroke-width="5" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="fx-pci" viewBox="0 0 30 90"><rect x="5" y="0" width="20" height="62" fill="${A2}"/><rect x="5" y="0" width="20" height="10" fill="#f28482"/><path d="M5 62 h20 l-10 24z" fill="#f6d5a8"/><path d="M12 79 h6 l-3 7z" fill="#333"/></svg>`,
+  css: `.fx-pen{position:fixed;left:1.5vw;top:0;width:70px;height:100vh}.fx-pci{position:fixed;width:22px;transform:translate(-11px,-86px) rotate(-18deg)}`,
+  init(el) { const t = el.querySelector('.tr'); this.L = t.getTotalLength(); t.style.strokeDasharray = this.L; },
+  up(p, el) { const t = el.querySelector('.tr'), d = this.L * p; t.style.strokeDashoffset = this.L - d; const pt = t.getPointAtLength(d), r = el.querySelector('.fx-pen').getBoundingClientRect();
+    const c = el.querySelector('.fx-pci'); c.style.left = r.left + pt.x / 100 * r.width + 'px'; c.style.top = pt.y / 1000 * r.height + 'px'; }
+},
+house: {
+  html: `<svg class="fx-hs" viewBox="0 0 140 130"><rect class="h1" x="10" y="115" width="120" height="10" fill="${T}"/><rect class="h2" x="22" y="60" width="96" height="56" fill="${A}"/>
+    <path class="h3" d="M12 64 L70 18 L128 64z" fill="${A2}"/><rect class="h4" x="60" y="84" width="20" height="32" fill="${T}"/><g class="h5" fill="#ffd54f"><rect x="32" y="74" width="18" height="16"/><rect x="90" y="74" width="18" height="16"/></g>
+    <g class="h6" fill="#bbb" opacity=".7"><rect x="96" y="26" width="10" height="22" fill="${T}"/><circle cx="101" cy="18" r="5"/><circle cx="106" cy="8" r="7"/></g></svg>`,
+  css: `.fx-hs{position:fixed;right:3vw;bottom:3vh;width:120px}.fx-hs>*{transition:opacity .5s,transform .5s}`,
+  up(p, el) { [['.h1', .02], ['.h2', .2], ['.h3', .42], ['.h4', .6], ['.h5', .78], ['.h6', .92]].forEach(([s, t]) => { const e = el.querySelector(s), on = p > t;
+    e.style.opacity = on ? 1 : 0; e.style.transform = on ? 'none' : 'translateY(-25px)'; }); }
+},
+plane: {
+  html: `<svg class="fx-pl" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="rt" d="M40 900 C 300 600 100 300 450 380 S 800 650 960 90" stroke="${A}" stroke-width="3" stroke-dasharray="8 10" fill="none" vector-effect="non-scaling-stroke" opacity=".6"/></svg>
+    <svg class="fx-pli" viewBox="0 0 60 60"><path d="M30 4 l5 18 l20 10 v5 l-20 -4 l-2 14 l7 5 v4 l-10 -3 l-10 3 v-4 l7 -5 l-2 -14 l-20 4 v-5 l20 -10z" fill="${A2}"/></svg>`,
+  css: `.fx-pl{position:fixed;inset:0;width:100vw;height:100vh}.fx-pli{position:fixed;width:46px;margin:-23px 0 0 -23px}`,
+  init(el) { const t = el.querySelector('.rt'); this.L = t.getTotalLength(); },
+  up(p, el) { const t = el.querySelector('.rt'), d = this.L * clamp(p), a = t.getPointAtLength(d), b = t.getPointAtLength(Math.min(this.L, d + 2));
+    const sx = innerWidth / 1000, sy = innerHeight / 1000, pl = el.querySelector('.fx-pli'); pl.style.left = a.x * sx + 'px'; pl.style.top = a.y * sy + 'px';
+    pl.style.transform = `rotate(${Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 57.3 + 90}deg)`; }
+},
+ripple: {
+  html: `<div class="fx-rp"></div><svg class="fx-st" viewBox="0 0 120 120"><ellipse class="s1" cx="60" cy="105" rx="46" ry="12" fill="${T}" opacity=".85"/><ellipse class="s2" cx="60" cy="84" rx="36" ry="11" fill="${A}"/><ellipse class="s3" cx="60" cy="65" rx="27" ry="10" fill="${T}" opacity=".7"/><ellipse class="s4" cx="60" cy="48" rx="18" ry="8" fill="${A2}"/></svg>`,
+  css: `.fx-rp{position:fixed;inset:0;overflow:hidden}.fx-rp i{position:absolute;border:2px solid ${A};border-radius:50%;width:10px;height:10px;margin:-5px;animation:rp 1.6s ease-out forwards}@keyframes rp{to{transform:scale(14);opacity:0}}
+    .fx-st{position:fixed;right:3vw;bottom:3vh;width:110px}.fx-st ellipse{transition:opacity .5s,transform .5s}`,
+  init(el) { let t = 0; addEventListener('pointermove', e => { if (Date.now() - t < 220) return; t = Date.now(); const r = document.createElement('i'); r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; el.querySelector('.fx-rp').appendChild(r); setTimeout(() => r.remove(), 1700); }); },
+  up(p, el) { [['.s1', 0], ['.s2', .3], ['.s3', .55], ['.s4', .8]].forEach(([s, t]) => { const e = el.querySelector(s), on = p >= t; e.style.opacity = on ? '' : 0; e.style.transform = on ? 'none' : 'translateY(-30px)'; }); }
+},
+needle: {
+  html: `<svg class="fx-ink" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="tr" d="M50 0 C 50 60 85 70 80 110 C 75 150 20 140 25 180 C 30 230 85 220 80 270 C 75 320 15 300 20 360 C 25 410 90 400 85 460 C 80 520 10 500 15 560 C 20 620 88 600 82 660 C 76 720 15 700 20 760 C 25 820 85 810 80 870 C 75 930 30 940 50 1000" stroke="${T}" stroke-width="4" fill="none" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="fx-gun" viewBox="0 0 40 90"><rect x="8" y="0" width="24" height="44" rx="6" fill="${A}"/><rect x="14" y="44" width="12" height="30" fill="${T}"/><path d="M19 74 h2 v14 h-2z" fill="${T}"/></svg>`,
+  css: `.fx-ink{position:fixed;left:1.5vw;top:0;width:70px;height:100vh;opacity:.8}.fx-gun{position:fixed;width:26px;transform:translate(-13px,-88px);animation:vib .06s infinite}@keyframes vib{50%{margin-top:1px}}`,
+  init(el) { const t = el.querySelector('.tr'); this.L = t.getTotalLength(); t.style.strokeDasharray = this.L; },
+  up(p, el) { FX.pencil.up.call(this, p, { querySelector: s => el.querySelector({ '.tr': '.tr', '.fx-pen': '.fx-ink', '.fx-pci': '.fx-gun' }[s]) }); }
+},
+waves: {
+  html: `<svg class="fx-wv" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="w1" fill="${A}" opacity=".35"/><path class="w2" fill="${A2}" opacity=".3"/></svg>`,
+  css: `.fx-wv{position:fixed;left:0;bottom:0;width:100vw;height:110px}`,
+  init(el) { const draw = () => { const p = window.__p || 0, amp = 34 * (1 - p) + 4, t = Date.now() / 900;
+      ['.w1', '.w2'].forEach((s, k) => { let d = 'M0 120 '; for (let x = 0; x <= 1200; x += 40) d += `L${x} ${60 + Math.sin(x / (110 + k * 40) + t * (1 + k * .3)) * amp} `; el.querySelector(s).setAttribute('d', d + 'L1200 120z'); });
+      requestAnimationFrame(draw); }; draw(); },
+  up() {}
+},
+crack: {
+  html: `<svg class="fx-ph" viewBox="0 0 80 150"><rect x="3" y="3" width="74" height="144" rx="12" fill="${T}"/><rect class="scr" x="9" y="16" width="62" height="118" rx="4" fill="#1d2633"/>
+    <g class="ck" stroke="#cfd8e3" stroke-width="1.5" fill="none"><path d="M40 60 L20 30 M40 60 L64 40 M40 60 L30 110 M40 60 L68 95 M40 60 L12 80 M27 41 L35 30 M52 102 L60 120"/></g>
+    <path class="ok" d="M26 75 l10 10 l20 -22" stroke="${A}" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+  css: `.fx-ph{position:fixed;right:3vw;bottom:3vh;width:72px}`,
+  up(p, el) { el.querySelector('.ck').style.opacity = clamp(1 - p * 1.2); el.querySelector('.ok').style.opacity = p > .9 ? 1 : 0; el.querySelector('.scr').style.fill = mix('#1d2633', '#123d2a', clamp((p - .7) * 3)); }
+},
+blueprint: {
+  html: `<svg class="fx-bp" viewBox="0 0 160 110"><path class="so" d="M20 60 V40 Q20 30 30 30 H130 Q140 30 140 40 V60 M10 60 Q10 52 20 52 Q30 52 30 62 V80 H130 V62 Q130 52 140 52 Q150 52 150 60 V88 Q150 92 146 92 H14 Q10 92 10 88z M24 92 v12 M136 92 v12 M30 62 H130" stroke="${A}" stroke-width="3" fill="${A2}" fill-opacity="0" stroke-linejoin="round"/></svg>`,
+  css: `.fx-bp{position:fixed;right:3vw;bottom:3vh;width:140px}`,
+  init(el) { const t = el.querySelector('.so'); this.L = t.getTotalLength(); t.style.strokeDasharray = this.L; },
+  up(p, el) { const t = el.querySelector('.so'); t.style.strokeDashoffset = this.L * (1 - clamp(p / .6)); t.style.fillOpacity = clamp((p - .6) / .35) * .85; }
+},
+scooter: {
+  html: `<div class="fx-road"></div><svg class="fx-sco" viewBox="0 0 120 80"><rect x="62" y="8" width="34" height="28" rx="4" fill="${A}"/><path d="M20 58 H80 L92 40 H104" stroke="${T}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="24" cy="64" r="11" fill="${T}"/><circle cx="96" cy="64" r="11" fill="${T}"/><circle cx="24" cy="64" r="4" fill="${A2}"/><circle cx="96" cy="64" r="4" fill="${A2}"/></svg><div class="fx-flag"></div>`,
+  css: `.fx-road{position:fixed;left:0;right:0;bottom:3vh;border-top:3px dashed ${T};opacity:.3}.fx-sco{position:fixed;bottom:3vh;width:90px}.fx-flag{position:fixed;right:2vw;bottom:calc(3vh + 4px);font-size:28px}`,
+  up(p, el) { el.querySelector('.fx-sco').style.left = `calc(${p * 88}vw)`; el.querySelector('.fx-flag').textContent = p > .97 ? '🏁' : '🏠'; }
+},
+sky: {
+  html: `<div class="fx-sky"><div class="stars"></div><div class="sun"></div></div>`,
+  css: `.fx-sky{position:fixed;inset:0;z-index:-1}.fx-sky .stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:90px 90px}
+    .fx-sky .sun{position:absolute;width:90px;height:90px;border-radius:50%;box-shadow:0 0 60px currentColor}`,
+  up(p, el) { const s = el.querySelector('.fx-sky'), k = clamp(p); const top = k < .5 ? mix('#7ec8e3', '#f28c38', k * 2) : mix('#f28c38', '#0f1b2d', (k - .5) * 2);
+    const bot = k < .5 ? mix('#d9f0f7', '#f9c784', k * 2) : mix('#f9c784', '#1c2a44', (k - .5) * 2); s.style.background = `linear-gradient(${top},${bot})`;
+    el.querySelector('.stars').style.opacity = clamp((k - .6) * 2.5); const sun = el.querySelector('.sun'); sun.style.left = 10 + k * 75 + 'vw'; sun.style.top = 12 + Math.sin(k * Math.PI) * -6 + k * 40 + 'vh';
+    sun.style.background = sun.style.color = k > .75 ? '#e8e8f0' : '#ffd166'; }
+},
+};
+
+const fx=FX['plane'],box=document.getElementById('fx');box.innerHTML=fx.html;const st=document.createElement('style');st.textContent=fx.css;document.head.appendChild(st);fx.init&&fx.init(box);
+let tick=false;function upd(){const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;window.__p=p;fx.up(p,box);
+document.getElementById('hd').classList.toggle('s',scrollY>40);document.querySelectorAll('.gi img').forEach(i=>{const r=i.parentNode.getBoundingClientRect();i.style.transform=`translateY(${(r.top-innerHeight/2)*-.08-40}px)`});
+const hb=document.querySelector('.hero .bgimg');if(hb)hb.style.transform=`scale(1.08) translateY(${scrollY*.25}px)`;tick=false}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);
+if(['hook','tooth','breath'].includes('plane'))setInterval(upd,120);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+setL(L);upd();
+</script></body></html>
